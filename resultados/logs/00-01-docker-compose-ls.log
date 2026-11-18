@@ -1,0 +1,10 @@
+# 2026-11-17 18:31:36
+$ docker compose ls && docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+NAME                STATUS              CONFIG FILES
+hdfs-cluster        running(2)          C:\bigdata\hdfs-cluster\docker-compose.yml
+spark-cluster       running(2)          C:\bigdata\spark-cluster\docker-compose.yml,C:\proyectos\proyecto-grandes-datos\docker\docker-compose.proyecto.yml
+NAMES             IMAGE                        STATUS
+spark-worker      proyecto-spark:3.5.9-numpy   Up 39 minutes
+spark-master      proyecto-spark:3.5.9-numpy   Up 39 minutes
+hadoop-datanode   apache/hadoop:3.3.6          Up 49 minutes
+hadoop-namenode   apache/hadoop:3.3.6          Up 49 minutes

@@ -1,0 +1,16 @@
+zona,lugar,clima,superficie,franja_horaria,accidentes,tiempo_medio_min,sobre_promedio_zona_min
+Rural,1,Snow,Icy,Mañana (6-11),30,40.81,5.31
+Rural,2,Snow,Snowy,Mañana (6-11),46,38.68,3.19
+Rural,3,Snow,Snowy,Tarde (12-17),36,38.14,2.64
+Rural,4,Rain,Wet,Mañana (6-11),119,35.59,0.09
+Rural,5,Rain,Wet,Noche (18-23),74,35.53,0.03
+Suburban,1,Fog,Wet,Mañana (6-11),39,26.57,5.16
+Suburban,2,Fog,Dry,Noche (18-23),33,25.99,4.58
+Suburban,3,Fog,Dry,Mañana (6-11),105,25.74,4.33
+Suburban,4,Snow,Icy,Mañana (6-11),82,24.9,3.5
+Suburban,5,Fog,Dry,Tarde (12-17),36,24.46,3.05
+Urban,1,Fog,Wet,Mañana (6-11),45,23.63,5.4
+Urban,2,Fog,Dry,Mañana (6-11),111,23.05,4.82
+Urban,3,Fog,Dry,Noche (18-23),32,21.49,3.25
+Urban,4,Fog,Dry,Tarde (12-17),49,21.27,3.03
+Urban,5,Snow,Icy,Mañana (6-11),117,21.15,2.91

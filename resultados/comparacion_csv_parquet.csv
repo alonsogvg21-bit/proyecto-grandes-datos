@@ -1,0 +1,3 @@
+formato,tamano_mb,lectura_completa_s_mediana,agregado_1_columna_s_mediana,repeticiones_completa,repeticiones_1col
+CSV,35.98,1.016,0.784,"[1.016, 1.083, 0.953]","[0.856, 0.712, 0.784]"
+"Parquet (snappy, Bronce)",6.99,0.986,0.383,"[0.986, 1.003, 0.471]","[0.383, 0.387, 0.334]"

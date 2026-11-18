@@ -1,0 +1,5 @@
+# 2026-11-17 18:31:52
+$ docker exec spark-master bash -c '/opt/spark/bin/spark-submit --version 2>&1 | grep -E "version|Scala"; python3 --version'
+   /___/ .__/\_,_/_/ /_/\_\   version 3.5.9
+Using Scala version 2.12.18, OpenJDK 64-Bit Server VM, 11.0.31
+Python 3.10.12

@@ -1,0 +1,32 @@
+columna,tipo_spark,fuente,descripcion,ejemplo,pct_nulos,valores_distintos,minimo,maximo
+Record_ID,string,despacho_cad,Identificador único del registro,REC_0000000,0.0,199403,,
+Timestamp,timestamp,despacho_cad,Fecha y hora del registro (precisión de nanosegundos en el CSV; Spark guarda microsegundos),2024-03-14 17:35:06.841829,0.0,199403,,
+Date,date,despacho_cad,Fecha del registro,2024-03-14,0.0,1461,,
+Hour,int,despacho_cad,Hora del día (0-23),17,0.0,24,0,23
+Month,int,despacho_cad,Mes (1-12),3,0.0,12,1,12
+Day_of_Week,string,despacho_cad,Día de la semana en inglés,Thursday,0.0,7,,
+Time_of_Day,string,despacho_cad,"Franja horaria que ya trae el dataset (Morning Peak, Evening Peak, Night, etc.)",Evening Peak,0.0,4,,
+Is_Holiday,int,despacho_cad,"1 si es día festivo, 0 si no (en el segundo avance: Holiday_Indicator)",0,0.0,2,0,1
+Area_Type,string,infraestructura_vial,"Tipo de zona: Urban, Suburban o Rural",Urban,0.0,3,,
+Road_Type,string,infraestructura_vial,Clasificación de la vía (en el segundo avance: Road_Classification),Interstate,0.0,4,,
+Intersection_Type,string,infraestructura_vial,Tipo de intersección; 'None' significa que no hay intersección,None,0.0,4,,
+Speed_Limit_kmh,int,infraestructura_vial,Límite de velocidad de la vía en km/h,90,0.0,8,30,120
+Weather,string,clima,Condición del clima,Clear,0.0,7,,
+Road_Condition,string,infraestructura_vial,Estado de la superficie de la vía (en el segundo avance: Road_Surface),Dry,0.0,5,,
+Visibility_m,double,clima,Visibilidad en metros,10905.0,2.5465,82142,66.4,15000.0
+Congestion_Index,double,trafico_sensores,Índice de congestión del tráfico (0-100),100.0,0.0,1347,2.2,100.0
+Vehicle_Type,string,conductor_vehiculo,Tipo de vehículo registrado,SUV,0.0,5,,
+Driver_Age,double,conductor_vehiculo,Edad del conductor en años,40.0,0.0,70,16.0,85.0
+Driver_Experience_yrs,double,conductor_vehiculo,Años de experiencia del conductor (en el segundo avance: Driving_Experience),16.0,1.998,482,0.0,59.0
+Vehicle_Age_yrs,double,conductor_vehiculo,Antigüedad del vehículo en años,7.2,0.0,301,0.0,30.0
+Recorded_Speed_kmh,double,trafico_sensores,Velocidad registrada del vehículo en km/h,49.0,0.0,1986,0.0,999.0
+Baseline_Expected_Response_Time_min,double,despacho_cad,"Tiempo de respuesta esperado que estima el dataset, en minutos (en el segundo avance: Expected_Response_Time)",6.2,0.0,265,3.0,29.6
+Accident_Occurred,int,despacho_cad,"1 si ocurrió un accidente, 0 si no",0,0.0,2,0,1
+Collision_Type,string,despacho_cad,Tipo de colisión; 'None' cuando no hubo accidente,None,0.0,5,,
+Vehicles_Involved,int,despacho_cad,Número de vehículos involucrados (0 sin accidente),0,0.0,6,0,5
+Accident_Severity,string,despacho_cad,Severidad del accidente; 'No Accident' cuando no hubo,No Accident,0.0,5,,
+Dispatch_Priority,string,despacho_cad,Prioridad asignada al despacho; 'N/A' cuando no hubo accidente,N/A,0.0,4,,
+Actual_Response_Time_min,double,despacho_cad,Tiempo real de respuesta en minutos (variable objetivo; 0 cuando no hubo accidente),0.0,0.0,435,0.0,56.6
+Road_Closure_Duration_min,double,despacho_cad,Duración del cierre de la vía en minutos (se conoce después del evento),0.0,0.0,2794,0.0,1772.5
+fecha_ingesta,timestamp,control,Columna de control: momento en que se cargó el registro a Bronce,2026-11-18 01:04:41.526816,0.0,,,
+archivo_origen,string,control,Columna de control: archivo de HDFS del que salió el registro,hdfs://namenode:8020/bigdata/proyecto/raw/synthetic_traffic_,0.0,1,,

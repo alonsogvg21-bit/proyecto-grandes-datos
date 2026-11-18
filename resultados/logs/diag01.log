@@ -1,0 +1,22 @@
+# 2026-11-17 18:42:52 | src/01_ingesta.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 01_ingesta | arranque_spark: 3.12 s
+26/11/18 00:43:32 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[tiempo] 01_ingesta | calentamiento_jvm: 46.58 s
+[resultado] resultados/ingesta_inferschema_vs_explicito.csv (2 filas)
+[resultado] resultados/ingesta_diferencias_tipos.csv (0 filas)
+[resultado] resultados/fuentes_heterogeneas.csv (5 filas)
+[tiempo] 01_ingesta | sim_exportar_json_csv: 5.45 s
+[tiempo] 01_ingesta | sim_leer_y_unir_join: 5.24 s
+[resultado] resultados/simulacion_fuentes.json
+[tiempo] 01_ingesta | escritura_bronce_parquet: 35.66 s
+[tiempo] 01_ingesta | validacion_bronce: 9.37 s
+[resultado] resultados/validacion_ingesta.json
+[resultado] resultados/diccionario_datos.csv (31 filas)
+[resultado] resultados/comparacion_csv_parquet.csv (2 filas)
+lectura_completa_s_mediana CSV 24.279 Parquet 1.425
+agregado_1_columna_s_mediana CSV 0.654 Parquet 0.56
+tamano MB CSV 35.98 Parquet 6.99
+validacion {'filas_obtenidas': 200000, 'columnas_datos_obtenidas': 29, 'tipos_coinciden_con_esquema': True, 'nulos_totales_datos': 9089, 'record_id_unicos': 199403}
+simulacion join filas 201194 diferencias 1194 | sin duplicados 199403 diferencias 0
+inferSchema vs explicito [{'metodo': 'inferSchema', 'segundos_mediana': 2.941, 'repeticiones': [8.384, 2.941, 2.541]}, {'metodo': 'esquema_explicito', 'segundos_mediana': 1.136, 'repeticiones': [1.136, 1.341, 1.082]}]
+[resultado] resultados/metricas_spark/01_ingesta.csv (87 filas)

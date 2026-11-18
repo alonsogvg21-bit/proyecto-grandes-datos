@@ -1,0 +1,26 @@
+# 2026-11-17 18:32:05
+$ docker exec hadoop-namenode hdfs dfs -ls /bigdata && docker exec hadoop-namenode hdfs dfs -ls -R /bigdata/proyecto
+Found 4 items
+drwxr-xr-x   - hadoop supergroup          0 2026-10-27 19:14 /bigdata/practica
+drwxr-xr-x   - spark  supergroup          0 2026-11-17 23:53 /bigdata/proyecto
+drwxrwxr-x   - spark  supergroup          0 2026-11-11 21:34 /bigdata/resultados
+drwxr-xr-x   - hadoop supergroup          0 2026-11-04 21:43 /bigdata/socialnet
+drwxr-xr-x   - spark supergroup          0 2026-11-18 00:17 /bigdata/proyecto/bronce
+drwxr-xr-x   - spark supergroup          0 2026-11-18 00:18 /bigdata/proyecto/bronce/trafico
+-rw-r--r--   1 spark supergroup          0 2026-11-18 00:18 /bigdata/proyecto/bronce/trafico/_SUCCESS
+-rw-r--r--   1 spark supergroup    4046945 2026-11-18 00:18 /bigdata/proyecto/bronce/trafico/part-00000-be30b8bd-8f0a-40dc-b2cb-f0e68905875d-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup    3285884 2026-11-18 00:18 /bigdata/proyecto/bronce/trafico/part-00001-be30b8bd-8f0a-40dc-b2cb-f0e68905875d-c000.snappy.parquet
+drwxr-xr-x   - spark supergroup          0 2026-11-17 23:53 /bigdata/proyecto/oro
+drwxr-xr-x   - spark supergroup          0 2026-11-17 23:53 /bigdata/proyecto/plata
+drwxr-xr-x   - spark supergroup          0 2026-11-18 00:00 /bigdata/proyecto/raw
+drwxr-xr-x   - spark supergroup          0 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion
+drwxr-xr-x   - spark supergroup          0 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion/clima_jsonl
+-rw-r--r--   1 spark supergroup          0 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion/clima_jsonl/_SUCCESS
+-rw-r--r--   1 spark supergroup    7449359 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion/clima_jsonl/part-00000-819dd85d-0b68-4b03-a3d7-0373c95f118c-c000.json
+-rw-r--r--   1 spark supergroup    5969033 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion/clima_jsonl/part-00001-819dd85d-0b68-4b03-a3d7-0373c95f118c-c000.json
+drwxr-xr-x   - spark supergroup          0 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion/resto_csv
+-rw-r--r--   1 spark supergroup          0 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion/resto_csv/_SUCCESS
+-rw-r--r--   1 spark supergroup   19239799 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion/resto_csv/part-00000-f5999f68-c432-4107-b185-dea3fcf54feb-c000.csv
+-rw-r--r--   1 spark supergroup   15387636 2026-11-18 00:16 /bigdata/proyecto/raw/simulacion/resto_csv/part-00001-f5999f68-c432-4107-b185-dea3fcf54feb-c000.csv
+-rw-r--r--   1 spark supergroup   37726525 2026-11-17 23:53 /bigdata/proyecto/raw/synthetic_traffic_benchmark_200k.csv
+drwxr-xr-x   - spark supergroup          0 2026-11-18 00:14 /bigdata/proyecto/streaming

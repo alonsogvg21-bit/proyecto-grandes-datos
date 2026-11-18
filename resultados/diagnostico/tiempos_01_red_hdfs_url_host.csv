@@ -1,0 +1,7 @@
+2026-11-18T00:54:20,01_ingesta,arranque_spark,2.957,,
+2026-11-18T00:55:11,01_ingesta,lectura_csv_inferSchema_mediana3,2.341,200000,
+2026-11-18T00:55:12,01_ingesta,lectura_csv_esquema_explicito_mediana3,0.879,200000,
+2026-11-18T00:55:16,01_ingesta,sim_exportar_json_csv,4.748,,
+2026-11-18T00:55:22,01_ingesta,sim_leer_y_unir_join,5.644,201194,
+2026-11-18T00:57:58,01_ingesta,escritura_bronce_parquet,35.953,,
+2026-11-18T00:58:05,01_ingesta,validacion_bronce,5.916,200000,

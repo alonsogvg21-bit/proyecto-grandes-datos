@@ -1,0 +1,96 @@
+SELECT /*+ MERGE(c) */ c.clima_es, COUNT(*) n, AVG(t.Congestion_Index) cong FROM trafico t JOIN catalogo_clima c ON t.Weather = c.Weather GROUP BY c.clima_es
+
+== Physical Plan ==
+AdaptiveSparkPlan (16)
++- HashAggregate (15)
+   +- Exchange (14)
+      +- HashAggregate (13)
+         +- Project (12)
+            +- SortMergeJoin Inner (11)
+               :- Sort (5)
+               :  +- Exchange (4)
+               :     +- Project (3)
+               :        +- Filter (2)
+               :           +- Scan parquet  (1)
+               +- Sort (10)
+                  +- Exchange (9)
+                     +- Project (8)
+                        +- Filter (7)
+                           +- Scan ExistingRDD (6)
+
+
+(1) Scan parquet 
+Output [3]: [Weather#11, Congestion_Index#14, Area_Type#42]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/bigdata/proyecto/oro/analitica]
+PushedFilters: [IsNotNull(Weather)]
+ReadSchema: struct<Weather:string,Congestion_Index:double>
+
+(2) Filter
+Input [3]: [Weather#11, Congestion_Index#14, Area_Type#42]
+Condition : isnotnull(Weather#11)
+
+(3) Project
+Output [2]: [Weather#11, Congestion_Index#14]
+Input [3]: [Weather#11, Congestion_Index#14, Area_Type#42]
+
+(4) Exchange
+Input [2]: [Weather#11, Congestion_Index#14]
+Arguments: hashpartitioning(Weather#11, 4), ENSURE_REQUIREMENTS, [plan_id=10853]
+
+(5) Sort
+Input [2]: [Weather#11, Congestion_Index#14]
+Arguments: [Weather#11 ASC NULLS FIRST], false, 0
+
+(6) Scan ExistingRDD
+Output [3]: [Weather#129, clima_es#130, riesgo#131]
+Arguments: [Weather#129, clima_es#130, riesgo#131], MapPartitionsRDD[6] at applySchemaToPythonRDD at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(7) Filter
+Input [3]: [Weather#129, clima_es#130, riesgo#131]
+Condition : isnotnull(Weather#129)
+
+(8) Project
+Output [2]: [Weather#129, clima_es#130]
+Input [3]: [Weather#129, clima_es#130, riesgo#131]
+
+(9) Exchange
+Input [2]: [Weather#129, clima_es#130]
+Arguments: hashpartitioning(Weather#129, 4), ENSURE_REQUIREMENTS, [plan_id=10854]
+
+(10) Sort
+Input [2]: [Weather#129, clima_es#130]
+Arguments: [Weather#129 ASC NULLS FIRST], false, 0
+
+(11) SortMergeJoin
+Left keys [1]: [Weather#11]
+Right keys [1]: [Weather#129]
+Join type: Inner
+Join condition: None
+
+(12) Project
+Output [2]: [Congestion_Index#14, clima_es#130]
+Input [4]: [Weather#11, Congestion_Index#14, Weather#129, clima_es#130]
+
+(13) HashAggregate
+Input [2]: [Congestion_Index#14, clima_es#130]
+Keys [1]: [clima_es#130]
+Functions [2]: [partial_count(1), partial_avg(Congestion_Index#14)]
+Aggregate Attributes [3]: [count#39650L, sum#39651, count#39652L]
+Results [4]: [clima_es#130, count#39653L, sum#39654, count#39655L]
+
+(14) Exchange
+Input [4]: [clima_es#130, count#39653L, sum#39654, count#39655L]
+Arguments: hashpartitioning(clima_es#130, 4), ENSURE_REQUIREMENTS, [plan_id=10861]
+
+(15) HashAggregate
+Input [4]: [clima_es#130, count#39653L, sum#39654, count#39655L]
+Keys [1]: [clima_es#130]
+Functions [2]: [count(1), avg(Congestion_Index#14)]
+Aggregate Attributes [2]: [count(1)#39645L, avg(Congestion_Index#14)#39646]
+Results [3]: [clima_es#130, count(1)#39645L AS n#39643L, avg(Congestion_Index#14)#39646 AS cong#39644]
+
+(16) AdaptiveSparkPlan
+Output [3]: [clima_es#130, n#39643L, cong#39644]
+Arguments: isFinalPlan=false
+

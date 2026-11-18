@@ -1,0 +1,29 @@
+SELECT Weather, COUNT(*) n, AVG(Actual_Response_Time_min) t FROM trafico WHERE Area_Type = 'Rural' AND Accident_Occurred = 1 GROUP BY Weather
+
+== Parsed Logical Plan ==
+'Aggregate ['Weather], ['Weather, 'COUNT(1) AS n#1059, 'AVG('Actual_Response_Time_min) AS t#1060]
++- 'Filter (('Area_Type = Rural) AND ('Accident_Occurred = 1))
+   +- 'UnresolvedRelation [trafico], [], false
+
+== Analyzed Logical Plan ==
+Weather: string, n: bigint, t: double
+Aggregate [Weather#11], [Weather#11, count(1) AS n#1059L, avg(Actual_Response_Time_min#26) AS t#1060]
++- Filter ((Area_Type#42 = Rural) AND (Accident_Occurred#21 = 1))
+   +- SubqueryAlias trafico
+      +- View (`trafico`, [Record_ID#0,Timestamp#1,Date#2,Hour#3,Month#4,Day_of_Week#5,Time_of_Day#6,Is_Holiday#7,Road_Type#8,Intersection_Type#9,Speed_Limit_kmh#10,Weather#11,Road_Condition#12,Visibility_m#13,Congestion_Index#14,Vehicle_Type#15,Driver_Age#16,Driver_Experience_yrs#17,Vehicle_Age_yrs#18,Recorded_Speed_kmh#19,Baseline_Expected_Response_Time_min#20,Accident_Occurred#21,Collision_Type#22,Vehicles_Involved#23,Accident_Severity#24,Dispatch_Priority#25,Actual_Response_Time_min#26,Road_Closure_Duration_min#27,Visibility_m_imputado#28,Driver_Experience_yrs_imputado#29,Recorded_Speed_kmh_imputado#30,rt_atipico_iqr#31,hora_pico#32,fin_de_semana#33,clima_adverso#34,via_peligrosa#35,visibilidad_baja#36,congestion_alta#37,exceso_velocidad#38,franja_horaria#39,hora_sin#40,hora_cos#41,Area_Type#42])
+         +- Relation [Record_ID#0,Timestamp#1,Date#2,Hour#3,Month#4,Day_of_Week#5,Time_of_Day#6,Is_Holiday#7,Road_Type#8,Intersection_Type#9,Speed_Limit_kmh#10,Weather#11,Road_Condition#12,Visibility_m#13,Congestion_Index#14,Vehicle_Type#15,Driver_Age#16,Driver_Experience_yrs#17,Vehicle_Age_yrs#18,Recorded_Speed_kmh#19,Baseline_Expected_Response_Time_min#20,Accident_Occurred#21,Collision_Type#22,Vehicles_Involved#23,... 19 more fields] parquet
+
+== Optimized Logical Plan ==
+Aggregate [Weather#11], [Weather#11, count(1) AS n#1059L, avg(Actual_Response_Time_min#26) AS t#1060]
++- Project [Weather#11, Actual_Response_Time_min#26]
+   +- Filter ((isnotnull(Area_Type#42) AND isnotnull(Accident_Occurred#21)) AND ((Area_Type#42 = Rural) AND (Accident_Occurred#21 = 1)))
+      +- Relation [Record_ID#0,Timestamp#1,Date#2,Hour#3,Month#4,Day_of_Week#5,Time_of_Day#6,Is_Holiday#7,Road_Type#8,Intersection_Type#9,Speed_Limit_kmh#10,Weather#11,Road_Condition#12,Visibility_m#13,Congestion_Index#14,Vehicle_Type#15,Driver_Age#16,Driver_Experience_yrs#17,Vehicle_Age_yrs#18,Recorded_Speed_kmh#19,Baseline_Expected_Response_Time_min#20,Accident_Occurred#21,Collision_Type#22,Vehicles_Involved#23,... 19 more fields] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[Weather#11], functions=[count(1), avg(Actual_Response_Time_min#26)], output=[Weather#11, n#1059L, t#1060])
+   +- Exchange hashpartitioning(Weather#11, 4), ENSURE_REQUIREMENTS, [plan_id=1746]
+      +- HashAggregate(keys=[Weather#11], functions=[partial_count(1), partial_avg(Actual_Response_Time_min#26)], output=[Weather#11, count#1069L, sum#1070, count#1071L])
+         +- Project [Weather#11, Actual_Response_Time_min#26]
+            +- Filter (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+               +- FileScan parquet [Weather#11,Accident_Occurred#21,Actual_Response_Time_min#26,Area_Type#42] Batched: true, DataFilters: [isnotnull(Accident_Occurred#21), (Accident_Occurred#21 = 1)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:8020/bigdata/proyecto/oro/analitica], PartitionFilters: [isnotnull(Area_Type#42), (Area_Type#42 = Rural)], PushedFilters: [IsNotNull(Accident_Occurred), EqualTo(Accident_Occurred,1)], ReadSchema: struct<Weather:string,Accident_Occurred:int,Actual_Response_Time_min:double>

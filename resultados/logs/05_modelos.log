@@ -1,0 +1,39 @@
+# 2026-11-17 19:58:56 | src/05_modelos.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 05_modelos | arranque_spark: 2.61 s
+[tiempo] 05_modelos | calentamiento_jvm: 12.24 s
+[tiempo] 05_modelos | cv_regresion_LR_con_expected: 40.79 s
+REG {'modelo': 'LR', 'version': 'con_expected', 'mae': 2.4238, 'rmse': 3.0478, 'r2': 0.862, 'mae_cv': 2.4259, 'segundos_cv': 40.79, 'segundos_un_ajuste': 0.77, 'combinaciones': 6, 'mejores_parametros': "{'elasticNetParam': 0.5, 'regParam': 0.1}"}
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.apache.spark.util.SizeEstimator$ (file:/opt/spark/jars/spark-core_2.12-3.5.9.jar) to field java.nio.charset.Charset.name
+WARNING: Please consider reporting this to the maintainers of org.apache.spark.util.SizeEstimator$
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+[tiempo] 05_modelos | cv_regresion_RF_con_expected: 181.08 s
+REG {'modelo': 'RF', 'version': 'con_expected', 'mae': 2.468, 'rmse': 3.1206, 'r2': 0.8553, 'mae_cv': 2.5427, 'segundos_cv': 181.08, 'segundos_un_ajuste': 35.88, 'combinaciones': 4, 'mejores_parametros': "{'maxDepth': 10, 'numTrees': 100}"}
+[tiempo] 05_modelos | cv_regresion_GBT_con_expected: 696.99 s
+REG {'modelo': 'GBT', 'version': 'con_expected', 'mae': 2.5029, 'rmse': 3.1666, 'r2': 0.851, 'mae_cv': 2.5204, 'segundos_cv': 696.99, 'segundos_un_ajuste': 47.92, 'combinaciones': 4, 'mejores_parametros': "{'maxDepth': 3, 'maxIter': 100}"}
+[tiempo] 05_modelos | cv_regresion_LR_sin_expected: 43.28 s
+REG {'modelo': 'LR', 'version': 'sin_expected', 'mae': 2.8901, 'rmse': 3.6741, 'r2': 0.7994, 'mae_cv': 2.9475, 'segundos_cv': 43.28, 'segundos_un_ajuste': 0.65, 'combinaciones': 6, 'mejores_parametros': "{'elasticNetParam': 0.5, 'regParam': 0.1}"}
+[tiempo] 05_modelos | cv_regresion_RF_sin_expected: 253.56 s
+REG {'modelo': 'RF', 'version': 'sin_expected', 'mae': 2.9111, 'rmse': 3.7059, 'r2': 0.796, 'mae_cv': 2.9978, 'segundos_cv': 253.56, 'segundos_un_ajuste': 40.48, 'combinaciones': 4, 'mejores_parametros': "{'maxDepth': 10, 'numTrees': 100}"}
+[tiempo] 05_modelos | cv_regresion_GBT_sin_expected: 444.22 s
+REG {'modelo': 'GBT', 'version': 'sin_expected', 'mae': 2.9643, 'rmse': 3.7774, 'r2': 0.788, 'mae_cv': 3.0185, 'segundos_cv': 444.22, 'segundos_un_ajuste': 26.57, 'combinaciones': 4, 'mejores_parametros': "{'maxDepth': 3, 'maxIter': 50}"}
+[resultado] resultados/modelos/predicciones_regresion_test.csv (1576 filas)
+[resultado] resultados/modelos/metricas_regresion.csv (8 filas)
+[resultado] resultados/modelos/cv_regresion_rejilla.csv (28 filas)
+[resultado] resultados/modelos/importancia_variables_regresion.csv (138 filas)
+[resultado] resultados/modelos/sesgo_regresion.csv (22 filas)
+[resultado] resultados/modelos/criterio_exito.json
+CRITERIO {'mae_expected_como_prediccion': 10.0722, 'mae_regresion_lineal_misma_version': 2.4238, 'modelo_final': 'LR (con_expected)', 'mae_modelo_final': 2.4238, 'cumple_mae_menor_que_expected': True, 'modelo_final_sin_expected': 'LR (sin_expected)', 'mae_modelo_final_sin_expected': 2.8901, 'cumple_sin_expected': True, 'filas_entrenamiento': 6637, 'filas_prueba': 1576, 'seleccion': 'Menor MAE de validación cruzada (3 folds) sobre entrenamiento'}
+[tiempo] 05_modelos | parte_regresion_total: 1898.53 s
+[tiempo] 05_modelos | cv_clasificacion_LogReg: 154.50 s
+CLF {'modelo': 'LogReg', 'auc_roc': 0.7112, 'auc_pr': 0.0925, 'precision': 0.0774, 'recall': 0.6735, 'f1': 0.1389, 'accuracy': 0.6512, 'vp': 1122, 'fp': 13368, 'fn': 544, 'vn': 24849, 'auc_cv': 0.7011, 'segundos_cv': 154.5, 'mejores_parametros': "{'regParam': 0.0}"}
+[tiempo] 05_modelos | cv_clasificacion_GBT: 244.72 s
+CLF {'modelo': 'GBT', 'auc_roc': 0.7066, 'auc_pr': 0.0876, 'precision': 0.0777, 'recall': 0.6417, 'f1': 0.1386, 'accuracy': 0.6667, 'vp': 1069, 'fp': 12696, 'fn': 597, 'vn': 25521, 'auc_cv': 0.6946, 'segundos_cv': 244.72, 'mejores_parametros': "{'maxDepth': 3}"}
+[resultado] resultados/modelos/metricas_clasificacion.csv (2 filas)
+[resultado] resultados/modelos/importancia_variables_clasificacion.csv (31 filas)
+[resultado] resultados/modelos/sesgo_clasificacion.csv (6 filas)
+[resultado] resultados/modelos/clasificacion_info.json
+[tiempo] 05_modelos | parte_clasificacion_total: 442.87 s
+[resultado] resultados/metricas_spark/05_modelos.csv (900 filas)
+[fin] ok

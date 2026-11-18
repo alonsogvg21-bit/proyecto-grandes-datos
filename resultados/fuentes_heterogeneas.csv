@@ -1,0 +1,6 @@
+fuente,formato_real,extraccion,frecuencia,n_columnas,columnas
+clima,API REST en JSON (servicio meteorológico),Petición periódica a la API (cada 5-15 min) o JSON Lines en el data lake; spark.read.json,Minutos,2,Weather | Visibility_m
+infraestructura_vial,Base de datos relacional o catálogo GIS (shapefile/GeoJSON),Lectura JDBC (spark.read.jdbc) o exportación periódica a CSV/Parquet,Cambia poco (semanas/meses),5,Area_Type | Road_Type | Intersection_Type | Speed_Limit_kmh | Road_Condition
+trafico_sensores,Flujo de eventos de sensores y cámaras (mensajes JSON/Avro),Apache Kafka + Spark Structured Streaming (readStream),Segundos,2,Congestion_Index | Recorded_Speed_kmh
+conductor_vehiculo,Registro vehicular / base de datos de licencias,Lectura JDBC o archivos CSV exportados por la dependencia,Días,4,Vehicle_Type | Driver_Age | Driver_Experience_yrs | Vehicle_Age_yrs
+despacho_cad,Sistema CAD/911 (base de datos transaccional + eventos),Captura de cambios (CDC) o eventos de cada llamada hacia Kafka; histórico por JDBC,Cada llamada (segundos),16,Record_ID | Timestamp | Date | Hour | Month | Day_of_Week | Time_of_Day | Is_Holiday | Baseline_Expected_Response_Time_min | Accident_Occurred | Collision_Type | Vehicles_Involved | Accident_Severity | Dispatch_Priority | Actual_Response_Time_min | Road_Closure_Duration_min

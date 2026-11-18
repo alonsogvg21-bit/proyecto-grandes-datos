@@ -1,0 +1,10 @@
+{
+  "filas_por_volumen": {
+    "v025": 50301,
+    "v050": 100307,
+    "v100": 200000,
+    "v2x": 400000,
+    "v5x": 1000000
+  },
+  "nota": "v2x y v5x son una PRUEBA DE CARGA: Bronce replicado 2 y 5 veces con Record_ID distinto en cada copia."
+}

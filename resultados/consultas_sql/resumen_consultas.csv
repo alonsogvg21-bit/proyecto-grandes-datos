@@ -1,0 +1,8 @@
+consulta,filas_resultado,segundos,archivos_leidos,bytes_leidos_mb,particiones_leidas,joins
+q1_clima_zona,12,3.873,3,7.5,3,-
+q2_franja_horaria,7,1.42,3,7.5,3,-
+q3_superficie_via,5,1.892,6,15.0,6,-
+q4_congestion,4,1.282,3,7.5,3,-
+q5_ranking_peores_condiciones,15,1.571,3,7.5,3,-
+q6_tasa_accidentes_clima_zona,12,0.745,3,7.5,3,-
+q7_broadcast_catalogo_clima,4,2.504,3,7.5,3,BroadcastHashJoin

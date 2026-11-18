@@ -1,0 +1,5 @@
+Accident_Severity,filas,tiempo_medio_min,expected_medio_min
+Moderate,2351,21.271,12.774
+Severe,348,21.503,13.379
+Minor,5366,22.25,11.518
+Fatal,148,23.158,14.683

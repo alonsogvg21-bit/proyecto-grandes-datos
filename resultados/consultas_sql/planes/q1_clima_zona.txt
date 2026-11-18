@@ -1,0 +1,134 @@
+SELECT Area_Type AS zona, Weather AS clima,
+               COUNT(*) AS accidentes,
+               ROUND(AVG(Actual_Response_Time_min), 2) AS tiempo_medio_min,
+               ROUND(PERCENTILE_APPROX(Actual_Response_Time_min, 0.9), 2) AS tiempo_p90_min,
+               ROUND(AVG(Baseline_Expected_Response_Time_min), 2) AS expected_medio_min
+        FROM accidentes
+        GROUP BY Area_Type, Weather
+        ORDER BY tiempo_medio_min DESC
+
+== Physical Plan ==
+AdaptiveSparkPlan (21)
++- == Final Plan ==
+   * Sort (13)
+   +- AQEShuffleRead (12)
+      +- ShuffleQueryStage (11), Statistics(sizeInBytes=864.0 B, rowCount=12)
+         +- Exchange (10)
+            +- ObjectHashAggregate (9)
+               +- AQEShuffleRead (8)
+                  +- ShuffleQueryStage (7), Statistics(sizeInBytes=193.8 KiB, rowCount=12)
+                     +- Exchange (6)
+                        +- ObjectHashAggregate (5)
+                           +- * Project (4)
+                              +- * Filter (3)
+                                 +- * ColumnarToRow (2)
+                                    +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (20)
+   +- Exchange (19)
+      +- ObjectHashAggregate (18)
+         +- Exchange (17)
+            +- ObjectHashAggregate (16)
+               +- Project (15)
+                  +- Filter (14)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [Weather#11, Baseline_Expected_Response_Time_min#20, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/bigdata/proyecto/oro/analitica]
+PushedFilters: [IsNotNull(Accident_Occurred), EqualTo(Accident_Occurred,1)]
+ReadSchema: struct<Weather:string,Baseline_Expected_Response_Time_min:double,Accident_Occurred:int,Actual_Response_Time_min:double>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [5]: [Weather#11, Baseline_Expected_Response_Time_min#20, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(3) Filter [codegen id : 1]
+Input [5]: [Weather#11, Baseline_Expected_Response_Time_min#20, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+Condition : (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+
+(4) Project [codegen id : 1]
+Output [4]: [Weather#11, Baseline_Expected_Response_Time_min#20, Actual_Response_Time_min#26, Area_Type#42]
+Input [5]: [Weather#11, Baseline_Expected_Response_Time_min#20, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(5) ObjectHashAggregate
+Input [4]: [Weather#11, Baseline_Expected_Response_Time_min#20, Actual_Response_Time_min#26, Area_Type#42]
+Keys [2]: [Area_Type#42, Weather#11]
+Functions [4]: [partial_count(1), partial_avg(Actual_Response_Time_min#26), partial_percentile_approx(Actual_Response_Time_min#26, 0.9, 10000, 0, 0), partial_avg(Baseline_Expected_Response_Time_min#20)]
+Aggregate Attributes [6]: [count#237L, sum#238, count#239L, buf#240, sum#241, count#242L]
+Results [8]: [Area_Type#42, Weather#11, count#243L, sum#244, count#245L, buf#246, sum#247, count#248L]
+
+(6) Exchange
+Input [8]: [Area_Type#42, Weather#11, count#243L, sum#244, count#245L, buf#246, sum#247, count#248L]
+Arguments: hashpartitioning(Area_Type#42, Weather#11, 4), ENSURE_REQUIREMENTS, [plan_id=83]
+
+(7) ShuffleQueryStage
+Output [8]: [Area_Type#42, Weather#11, count#243L, sum#244, count#245L, buf#246, sum#247, count#248L]
+Arguments: 0
+
+(8) AQEShuffleRead
+Input [8]: [Area_Type#42, Weather#11, count#243L, sum#244, count#245L, buf#246, sum#247, count#248L]
+Arguments: coalesced
+
+(9) ObjectHashAggregate
+Input [8]: [Area_Type#42, Weather#11, count#243L, sum#244, count#245L, buf#246, sum#247, count#248L]
+Keys [2]: [Area_Type#42, Weather#11]
+Functions [4]: [count(1), avg(Actual_Response_Time_min#26), percentile_approx(Actual_Response_Time_min#26, 0.9, 10000, 0, 0), avg(Baseline_Expected_Response_Time_min#20)]
+Aggregate Attributes [4]: [count(1)#227L, avg(Actual_Response_Time_min#26)#228, percentile_approx(Actual_Response_Time_min#26, 0.9, 10000, 0, 0)#229, avg(Baseline_Expected_Response_Time_min#20)#230]
+Results [6]: [Area_Type#42 AS zona#221, Weather#11 AS clima#222, count(1)#227L AS accidentes#223L, round(avg(Actual_Response_Time_min#26)#228, 2) AS tiempo_medio_min#224, round(percentile_approx(Actual_Response_Time_min#26, 0.9, 10000, 0, 0)#229, 2) AS tiempo_p90_min#225, round(avg(Baseline_Expected_Response_Time_min#20)#230, 2) AS expected_medio_min#226]
+
+(10) Exchange
+Input [6]: [zona#221, clima#222, accidentes#223L, tiempo_medio_min#224, tiempo_p90_min#225, expected_medio_min#226]
+Arguments: rangepartitioning(tiempo_medio_min#224 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=111]
+
+(11) ShuffleQueryStage
+Output [6]: [zona#221, clima#222, accidentes#223L, tiempo_medio_min#224, tiempo_p90_min#225, expected_medio_min#226]
+Arguments: 1
+
+(12) AQEShuffleRead
+Input [6]: [zona#221, clima#222, accidentes#223L, tiempo_medio_min#224, tiempo_p90_min#225, expected_medio_min#226]
+Arguments: coalesced
+
+(13) Sort [codegen id : 2]
+Input [6]: [zona#221, clima#222, accidentes#223L, tiempo_medio_min#224, tiempo_p90_min#225, expected_medio_min#226]
+Arguments: [tiempo_medio_min#224 DESC NULLS LAST], true, 0
+
+(14) Filter
+Input [5]: [Weather#11, Baseline_Expected_Response_Time_min#20, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+Condition : (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+
+(15) Project
+Output [4]: [Weather#11, Baseline_Expected_Response_Time_min#20, Actual_Response_Time_min#26, Area_Type#42]
+Input [5]: [Weather#11, Baseline_Expected_Response_Time_min#20, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(16) ObjectHashAggregate
+Input [4]: [Weather#11, Baseline_Expected_Response_Time_min#20, Actual_Response_Time_min#26, Area_Type#42]
+Keys [2]: [Area_Type#42, Weather#11]
+Functions [4]: [partial_count(1), partial_avg(Actual_Response_Time_min#26), partial_percentile_approx(Actual_Response_Time_min#26, 0.9, 10000, 0, 0), partial_avg(Baseline_Expected_Response_Time_min#20)]
+Aggregate Attributes [6]: [count#237L, sum#238, count#239L, buf#240, sum#241, count#242L]
+Results [8]: [Area_Type#42, Weather#11, count#243L, sum#244, count#245L, buf#246, sum#247, count#248L]
+
+(17) Exchange
+Input [8]: [Area_Type#42, Weather#11, count#243L, sum#244, count#245L, buf#246, sum#247, count#248L]
+Arguments: hashpartitioning(Area_Type#42, Weather#11, 4), ENSURE_REQUIREMENTS, [plan_id=54]
+
+(18) ObjectHashAggregate
+Input [8]: [Area_Type#42, Weather#11, count#243L, sum#244, count#245L, buf#246, sum#247, count#248L]
+Keys [2]: [Area_Type#42, Weather#11]
+Functions [4]: [count(1), avg(Actual_Response_Time_min#26), percentile_approx(Actual_Response_Time_min#26, 0.9, 10000, 0, 0), avg(Baseline_Expected_Response_Time_min#20)]
+Aggregate Attributes [4]: [count(1)#227L, avg(Actual_Response_Time_min#26)#228, percentile_approx(Actual_Response_Time_min#26, 0.9, 10000, 0, 0)#229, avg(Baseline_Expected_Response_Time_min#20)#230]
+Results [6]: [Area_Type#42 AS zona#221, Weather#11 AS clima#222, count(1)#227L AS accidentes#223L, round(avg(Actual_Response_Time_min#26)#228, 2) AS tiempo_medio_min#224, round(percentile_approx(Actual_Response_Time_min#26, 0.9, 10000, 0, 0)#229, 2) AS tiempo_p90_min#225, round(avg(Baseline_Expected_Response_Time_min#20)#230, 2) AS expected_medio_min#226]
+
+(19) Exchange
+Input [6]: [zona#221, clima#222, accidentes#223L, tiempo_medio_min#224, tiempo_p90_min#225, expected_medio_min#226]
+Arguments: rangepartitioning(tiempo_medio_min#224 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=57]
+
+(20) Sort
+Input [6]: [zona#221, clima#222, accidentes#223L, tiempo_medio_min#224, tiempo_p90_min#225, expected_medio_min#226]
+Arguments: [tiempo_medio_min#224 DESC NULLS LAST], true, 0
+
+(21) AdaptiveSparkPlan
+Output [6]: [zona#221, clima#222, accidentes#223L, tiempo_medio_min#224, tiempo_p90_min#225, expected_medio_min#226]
+Arguments: isFinalPlan=true
+

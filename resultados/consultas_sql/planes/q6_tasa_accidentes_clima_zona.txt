@@ -1,0 +1,111 @@
+SELECT Area_Type AS zona, Weather AS clima,
+               COUNT(*) AS registros, SUM(Accident_Occurred) AS accidentes,
+               ROUND(100 * AVG(Accident_Occurred), 2) AS tasa_accidentes_pct
+        FROM trafico
+        GROUP BY Area_Type, Weather
+        ORDER BY tasa_accidentes_pct DESC
+
+== Physical Plan ==
+AdaptiveSparkPlan (17)
++- == Final Plan ==
+   * Sort (11)
+   +- AQEShuffleRead (10)
+      +- ShuffleQueryStage (9), Statistics(sizeInBytes=768.0 B, rowCount=12)
+         +- Exchange (8)
+            +- * HashAggregate (7)
+               +- AQEShuffleRead (6)
+                  +- ShuffleQueryStage (5), Statistics(sizeInBytes=864.0 B, rowCount=12)
+                     +- Exchange (4)
+                        +- * HashAggregate (3)
+                           +- * ColumnarToRow (2)
+                              +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (16)
+   +- Exchange (15)
+      +- HashAggregate (14)
+         +- Exchange (13)
+            +- HashAggregate (12)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [Weather#11, Accident_Occurred#21, Area_Type#42]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/bigdata/proyecto/oro/analitica]
+ReadSchema: struct<Weather:string,Accident_Occurred:int>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [Weather#11, Accident_Occurred#21, Area_Type#42]
+
+(3) HashAggregate [codegen id : 1]
+Input [3]: [Weather#11, Accident_Occurred#21, Area_Type#42]
+Keys [2]: [Area_Type#42, Weather#11]
+Functions [3]: [partial_count(1), partial_sum(Accident_Occurred#21), partial_avg(Accident_Occurred#21)]
+Aggregate Attributes [4]: [count#583L, sum#584L, sum#585, count#586L]
+Results [6]: [Area_Type#42, Weather#11, count#587L, sum#588L, sum#589, count#590L]
+
+(4) Exchange
+Input [6]: [Area_Type#42, Weather#11, count#587L, sum#588L, sum#589, count#590L]
+Arguments: hashpartitioning(Area_Type#42, Weather#11, 4), ENSURE_REQUIREMENTS, [plan_id=773]
+
+(5) ShuffleQueryStage
+Output [6]: [Area_Type#42, Weather#11, count#587L, sum#588L, sum#589, count#590L]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [6]: [Area_Type#42, Weather#11, count#587L, sum#588L, sum#589, count#590L]
+Arguments: coalesced
+
+(7) HashAggregate [codegen id : 2]
+Input [6]: [Area_Type#42, Weather#11, count#587L, sum#588L, sum#589, count#590L]
+Keys [2]: [Area_Type#42, Weather#11]
+Functions [3]: [count(1), sum(Accident_Occurred#21), avg(Accident_Occurred#21)]
+Aggregate Attributes [3]: [count(1)#575L, sum(Accident_Occurred#21)#576L, avg(Accident_Occurred#21)#577]
+Results [5]: [Area_Type#42 AS zona#570, Weather#11 AS clima#571, count(1)#575L AS registros#572L, sum(Accident_Occurred#21)#576L AS accidentes#573L, round((100.0 * avg(Accident_Occurred#21)#577), 2) AS tasa_accidentes_pct#574]
+
+(8) Exchange
+Input [5]: [zona#570, clima#571, registros#572L, accidentes#573L, tasa_accidentes_pct#574]
+Arguments: rangepartitioning(tasa_accidentes_pct#574 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=801]
+
+(9) ShuffleQueryStage
+Output [5]: [zona#570, clima#571, registros#572L, accidentes#573L, tasa_accidentes_pct#574]
+Arguments: 1
+
+(10) AQEShuffleRead
+Input [5]: [zona#570, clima#571, registros#572L, accidentes#573L, tasa_accidentes_pct#574]
+Arguments: coalesced
+
+(11) Sort [codegen id : 3]
+Input [5]: [zona#570, clima#571, registros#572L, accidentes#573L, tasa_accidentes_pct#574]
+Arguments: [tasa_accidentes_pct#574 DESC NULLS LAST], true, 0
+
+(12) HashAggregate
+Input [3]: [Weather#11, Accident_Occurred#21, Area_Type#42]
+Keys [2]: [Area_Type#42, Weather#11]
+Functions [3]: [partial_count(1), partial_sum(Accident_Occurred#21), partial_avg(Accident_Occurred#21)]
+Aggregate Attributes [4]: [count#583L, sum#584L, sum#585, count#586L]
+Results [6]: [Area_Type#42, Weather#11, count#587L, sum#588L, sum#589, count#590L]
+
+(13) Exchange
+Input [6]: [Area_Type#42, Weather#11, count#587L, sum#588L, sum#589, count#590L]
+Arguments: hashpartitioning(Area_Type#42, Weather#11, 4), ENSURE_REQUIREMENTS, [plan_id=752]
+
+(14) HashAggregate
+Input [6]: [Area_Type#42, Weather#11, count#587L, sum#588L, sum#589, count#590L]
+Keys [2]: [Area_Type#42, Weather#11]
+Functions [3]: [count(1), sum(Accident_Occurred#21), avg(Accident_Occurred#21)]
+Aggregate Attributes [3]: [count(1)#575L, sum(Accident_Occurred#21)#576L, avg(Accident_Occurred#21)#577]
+Results [5]: [Area_Type#42 AS zona#570, Weather#11 AS clima#571, count(1)#575L AS registros#572L, sum(Accident_Occurred#21)#576L AS accidentes#573L, round((100.0 * avg(Accident_Occurred#21)#577), 2) AS tasa_accidentes_pct#574]
+
+(15) Exchange
+Input [5]: [zona#570, clima#571, registros#572L, accidentes#573L, tasa_accidentes_pct#574]
+Arguments: rangepartitioning(tasa_accidentes_pct#574 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=755]
+
+(16) Sort
+Input [5]: [zona#570, clima#571, registros#572L, accidentes#573L, tasa_accidentes_pct#574]
+Arguments: [tasa_accidentes_pct#574 DESC NULLS LAST], true, 0
+
+(17) AdaptiveSparkPlan
+Output [5]: [zona#570, clima#571, registros#572L, accidentes#573L, tasa_accidentes_pct#574]
+Arguments: isFinalPlan=true
+

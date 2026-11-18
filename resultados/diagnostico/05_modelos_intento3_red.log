@@ -1,0 +1,82 @@
+# 2026-11-17 19:55:10 | src/05_modelos.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 05_modelos | arranque_spark: 3.20 s
+[tiempo] 05_modelos | calentamiento_jvm: 14.76 s
+[tiempo] 05_modelos | cv_regresion_LR_con_expected: 41.64 s
+REG {'modelo': 'LR', 'version': 'con_expected', 'mae': 2.4238, 'rmse': 3.0478, 'r2': 0.862, 'mae_cv': 2.4259, 'segundos_cv': 41.64, 'segundos_un_ajuste': 0.87, 'combinaciones': 6, 'mejores_parametros': "{'elasticNetParam': 0.5, 'regParam': 0.1}"}
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.apache.spark.util.SizeEstimator$ (file:/opt/spark/jars/spark-core_2.12-3.5.9.jar) to field java.nio.charset.Charset.name
+WARNING: Please consider reporting this to the maintainers of org.apache.spark.util.SizeEstimator$
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+26/11/18 01:56:49 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks 
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:56:49 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks 
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:56:54 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 1 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:56:54 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 1 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:56:59 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 2 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:56:59 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 2 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:57:04 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 3 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:04 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 3 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:57:05 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks 
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:05 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks 
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:10 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 1 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:10 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 1 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:57:15 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 2 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:15 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 2 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:57:20 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 3 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:57:20 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 3 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:21 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks 
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:21 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks 
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:26 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 1 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:57:26 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 1 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:31 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 2 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:57:31 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 2 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:36 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 3 retries)
+java.io.IOException: Failed to connect to spark-worker/172.19.0.5:45205
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: spark-worker/172.19.0.5:45205
+Caused by: java.net.ConnectException: Connection refused
+26/11/18 01:57:36 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks (after 3 retries)
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:37 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks 
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly
+26/11/18 01:57:37 ERROR RetryingBlockTransferor: Exception while beginning fetch of 1 outstanding blocks 
+java.io.IOException: Connecting to spark-worker/172.19.0.5:45205 failed in the last 4750 ms, fail this connection directly

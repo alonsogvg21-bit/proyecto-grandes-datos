@@ -1,0 +1,17 @@
+{
+  "es_simulacion": true,
+  "descripcion": "Archivos JSON en una carpeta de HDFS simulan llamadas que llegan; en producción la fuente sería Apache Kafka.",
+  "modelo": "hdfs://namenode:8020/bigdata/proyecto/modelos/regresion_LR_con_expected",
+  "lotes_enviados": 8,
+  "segundos_entre_lotes": 5,
+  "trigger": "2 seconds",
+  "filas_enviadas": 1576,
+  "filas_con_prediccion": 1576,
+  "micro_lotes_con_datos": 8,
+  "latencia_mediana_s": 2.501,
+  "latencia_max_s": 5.682,
+  "latencia_min_s": 1.585,
+  "procesamiento_mediana_s": 0.81,
+  "mae_predicciones_streaming": 2.4238,
+  "nota_mae": "Debe coincidir con el MAE del mismo modelo en lote (resultados/modelos/metricas_regresion.csv)."
+}

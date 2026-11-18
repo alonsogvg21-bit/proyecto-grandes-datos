@@ -1,0 +1,16 @@
+data/
+modelos/
+.venv/
+__pycache__/
+*.pyc
+scratch/
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoints/
+
+# Datos personales (no se suben al repositorio público)
+docs/*.pdf
+reporte/*.docx
+reporte/*.pdf
+scripts/datos_portada.json

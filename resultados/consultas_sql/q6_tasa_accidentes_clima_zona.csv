@@ -1,0 +1,13 @@
+zona,clima,registros,accidentes,tasa_accidentes_pct
+Urban,Snow,9253,629,6.8
+Suburban,Snow,9186,536,5.83
+Urban,Rain,17566,1011,5.76
+Suburban,Rain,17581,788,4.48
+Rural,Rain,8736,386,4.42
+Rural,Snow,4564,198,4.34
+Urban,Fog,7169,299,4.17
+Suburban,Fog,7029,263,3.74
+Urban,Clear,46078,1718,3.73
+Rural,Clear,22758,779,3.42
+Suburban,Clear,45966,1499,3.26
+Rural,Fog,3517,107,3.04

@@ -1,0 +1,8 @@
+# 2026-11-17 19:06:14
+$ docker exec hadoop-namenode hdfs dfs -ls /bigdata/proyecto/bronce/trafico && docker exec hadoop-namenode hdfs dfs -du -s -h /bigdata/proyecto/raw /bigdata/proyecto/bronce
+Found 3 items
+-rw-r--r--   1 spark supergroup          0 2026-11-18 01:04 /bigdata/proyecto/bronce/trafico/_SUCCESS
+-rw-r--r--   1 spark supergroup    4046709 2026-11-18 01:04 /bigdata/proyecto/bronce/trafico/part-00000-8a91cb4a-07c3-42ce-a0a9-e971d9232a52-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup    3285648 2026-11-18 01:04 /bigdata/proyecto/bronce/trafico/part-00001-8a91cb4a-07c3-42ce-a0a9-e971d9232a52-c000.snappy.parquet
+81.8 M  81.8 M  /bigdata/proyecto/raw
+7.0 M   7.0 M   /bigdata/proyecto/bronce

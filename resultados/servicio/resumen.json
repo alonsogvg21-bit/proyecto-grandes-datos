@@ -1,0 +1,20 @@
+{
+  "modelo": "hdfs://namenode:8020/bigdata/proyecto/modelos/regresion_LR_sin_expected",
+  "casos": 21600,
+  "ejes": {
+    "zona": 3,
+    "clima": 4,
+    "superficie": 5,
+    "hora": 24,
+    "congestion": [
+      10.0,
+      30.0,
+      50.0,
+      70.0,
+      90.0
+    ],
+    "prioridad": 3
+  },
+  "valores_fijos": "Día miércoles, no festivo; numéricas = mediana y categóricas = moda de los accidentes de entrenamiento de la misma zona y clima.",
+  "nota": "Capa de servicio de la arquitectura por lotes: predicciones precalculadas por Spark que el dashboard consulta sin ejecutar Spark."
+}

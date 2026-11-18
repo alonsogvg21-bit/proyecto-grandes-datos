@@ -1,0 +1,40 @@
+# 2026-11-17 19:21:55 | src/04_sql.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 04_sql | arranque_spark: 3.08 s
+[tiempo] 04_sql | calentamiento_jvm: 4.76 s
+[resultado] resultados/consultas_sql/q1_clima_zona.csv (12 filas)
+[tiempo] 04_sql | consulta_q1_clima_zona: 3.87 s
+[resultado] resultados/consultas_sql/q2_franja_horaria.csv (7 filas)
+[tiempo] 04_sql | consulta_q2_franja_horaria: 1.42 s
+[resultado] resultados/consultas_sql/q3_superficie_via.csv (5 filas)
+[tiempo] 04_sql | consulta_q3_superficie_via: 1.89 s
+[resultado] resultados/consultas_sql/q4_congestion.csv (4 filas)
+[tiempo] 04_sql | consulta_q4_congestion: 1.28 s
+[resultado] resultados/consultas_sql/q5_ranking_peores_condiciones.csv (15 filas)
+[tiempo] 04_sql | consulta_q5_ranking_peores_condiciones: 1.57 s
+[resultado] resultados/consultas_sql/q6_tasa_accidentes_clima_zona.csv (12 filas)
+[tiempo] 04_sql | consulta_q6_tasa_accidentes_clima_zona: 0.74 s
+[resultado] resultados/consultas_sql/q7_broadcast_catalogo_clima.csv (4 filas)
+[tiempo] 04_sql | consulta_q7_broadcast_catalogo_clima: 2.50 s
+[resultado] resultados/consultas_sql/resumen_consultas.csv (7 filas)
+[tiempo] 04_sql | o1_copia_sin_particion: 4.19 s
+[tiempo] 04_sql | o2_materializar_cache: 1.64 s
+[resultado] resultados/consultas_sql/optimizaciones.csv (10 filas)
+OPT {'optimizacion': 'O1 poda de particiones', 'variante': 'sin_particion', 'mediana_s': 0.366, 'min_s': 0.298, 'max_s': 0.415, 'repeticiones': 5, 'archivos_leidos': 2, 'bytes_leidos_mb': 7.4, 'detalle': 'PartitionFilters: []'}
+OPT {'optimizacion': 'O1 poda de particiones', 'variante': 'particionada_area_type', 'mediana_s': 0.268, 'min_s': 0.221, 'max_s': 0.333, 'repeticiones': 5, 'archivos_leidos': 1, 'bytes_leidos_mb': 1.511, 'detalle': 'PartitionFilters: [isnotnull(Area_Type#42), (Area_Type#42 = Rural)]'}
+OPT {'optimizacion': 'O2 cache (4 consultas sobre accidentes)', 'variante': 'sin_cache', 'mediana_s': 1.948, 'min_s': 1.806, 'max_s': 2.417, 'repeticiones': 5}
+OPT {'optimizacion': 'O2 cache (4 consultas sobre accidentes)', 'variante': 'con_cache', 'mediana_s': 1.609, 'min_s': 1.394, 'max_s': 2.074, 'repeticiones': 5, 'detalle': 'Materializar el cache tardó 1.64 s una sola vez'}
+OPT {'optimizacion': 'O3 tipo de join', 'variante': 'sort_merge_join', 'mediana_s': 0.683, 'min_s': 0.585, 'max_s': 0.905, 'repeticiones': 5, 'detalle': 'SortMergeJoin'}
+OPT {'optimizacion': 'O3 tipo de join', 'variante': 'broadcast_join', 'mediana_s': 0.455, 'min_s': 0.406, 'max_s': 0.467, 'repeticiones': 5, 'detalle': 'BroadcastHashJoin'}
+OPT {'optimizacion': 'O4 shuffle.partitions', 'variante': '200 particiones, AQE=no', 'mediana_s': 1.703, 'min_s': 1.33, 'max_s': 2.054, 'repeticiones': 5, 'detalle': 'tareas en la etapa final: 200'}
+OPT {'optimizacion': 'O4 shuffle.partitions', 'variante': '16 particiones, AQE=no', 'mediana_s': 0.368, 'min_s': 0.351, 'max_s': 0.505, 'repeticiones': 5, 'detalle': 'tareas en la etapa final: 16'}
+OPT {'optimizacion': 'O4 shuffle.partitions', 'variante': '4 particiones, AQE=no', 'mediana_s': 0.314, 'min_s': 0.274, 'max_s': 0.352, 'repeticiones': 5, 'detalle': 'tareas en la etapa final: 4'}
+OPT {'optimizacion': 'O4 shuffle.partitions', 'variante': '200 particiones, AQE=sí', 'mediana_s': 0.445, 'min_s': 0.404, 'max_s': 0.561, 'repeticiones': 5, 'detalle': 'tareas en la etapa final: 1'}
+Q {'consulta': 'q1_clima_zona', 'filas_resultado': 12, 'segundos': 3.873, 'archivos_leidos': 3, 'bytes_leidos_mb': 7.5, 'particiones_leidas': 3, 'joins': '-'}
+Q {'consulta': 'q2_franja_horaria', 'filas_resultado': 7, 'segundos': 1.42, 'archivos_leidos': 3, 'bytes_leidos_mb': 7.5, 'particiones_leidas': 3, 'joins': '-'}
+Q {'consulta': 'q3_superficie_via', 'filas_resultado': 5, 'segundos': 1.892, 'archivos_leidos': 6, 'bytes_leidos_mb': 15.0, 'particiones_leidas': 6, 'joins': '-'}
+Q {'consulta': 'q4_congestion', 'filas_resultado': 4, 'segundos': 1.282, 'archivos_leidos': 3, 'bytes_leidos_mb': 7.5, 'particiones_leidas': 3, 'joins': '-'}
+Q {'consulta': 'q5_ranking_peores_condiciones', 'filas_resultado': 15, 'segundos': 1.571, 'archivos_leidos': 3, 'bytes_leidos_mb': 7.5, 'particiones_leidas': 3, 'joins': '-'}
+Q {'consulta': 'q6_tasa_accidentes_clima_zona', 'filas_resultado': 12, 'segundos': 0.745, 'archivos_leidos': 3, 'bytes_leidos_mb': 7.5, 'particiones_leidas': 3, 'joins': '-'}
+Q {'consulta': 'q7_broadcast_catalogo_clima', 'filas_resultado': 4, 'segundos': 2.504, 'archivos_leidos': 3, 'bytes_leidos_mb': 7.5, 'particiones_leidas': 3, 'joins': 'BroadcastHashJoin'}
+[resultado] resultados/metricas_spark/04_sql.csv (386 filas)
+[ui] aplicación abierta 90 s en http://localhost:4041

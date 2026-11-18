@@ -1,0 +1,32 @@
+columna,disponible,regresion,clasificacion,razon
+Record_ID,Identificador,No,No,Es un identificador; no describe condiciones.
+Timestamp,Antes del despacho,"No (se usan Hour, Month, día)","No (se usan Hour, Month, día)",Se usan sus partes; el valor completo identifica la fila.
+Date,Antes del despacho,No,No,Igual que Timestamp.
+Hour,Antes del despacho,Sí,Sí,Se conoce al recibir la llamada.
+Month,Antes del despacho,Sí,Sí,Se conoce al recibir la llamada.
+Day_of_Week,Antes del despacho,Sí,Sí,Se conoce al recibir la llamada.
+Time_of_Day,Antes del despacho,Sí,Sí,Franja que trae el dataset.
+Is_Holiday,Antes del despacho,Sí,Sí,Calendario.
+Area_Type,Antes del despacho,Sí,Sí,Ubicación del incidente o del tramo.
+Road_Type,Antes del despacho,Sí,Sí,Catálogo vial.
+Intersection_Type,Antes del despacho,Sí,Sí,Catálogo vial.
+Speed_Limit_kmh,Antes del despacho,Sí,Sí,Catálogo vial.
+Weather,Antes del despacho,Sí,Sí,Servicio meteorológico.
+Road_Condition,Antes del despacho,Sí,Sí,Sensores o reportes de la vía.
+Visibility_m,Antes del despacho,Sí,Sí,Servicio meteorológico.
+Congestion_Index,Antes del despacho (sensores),Sí,Sí (revisar),Se mide en tiempo real; ver evidencia: un accidente también podría causar congestión.
+Recorded_Speed_kmh,Antes del despacho (sensores),Sí,Sí (revisar),Velocidad medida en el punto; ver evidencia por clase.
+Vehicle_Type,Parcial,Sí,Sí,Del vehículo registrado; en un despacho real solo si quien llama lo reporta.
+Driver_Age,Parcial,Sí,Sí,Igual que Vehicle_Type.
+Driver_Experience_yrs,Parcial,Sí,Sí,Igual que Vehicle_Type.
+Vehicle_Age_yrs,Parcial,Sí,Sí,Igual que Vehicle_Type.
+Baseline_Expected_Response_Time_min,Al despachar (estimación),Dos versiones: con y sin,No,"Muy relacionada con el objetivo (riesgo de fuga, segundo avance). Sin despacho no aplica para clasificar."
+Accident_Occurred,Después del evento,No (siempre vale 1),OBJETIVO,Variable objetivo del clasificador.
+Collision_Type,Al despachar (lo reporta la llamada),Sí,No,Solo existe si hubo accidente: en el clasificador sería fuga.
+Vehicles_Involved,Al despachar (lo reporta la llamada),Sí,No,Solo existe si hubo accidente.
+Dispatch_Priority,Al despachar (la asigna el operador),Sí,No,Solo existe si hubo accidente.
+Accident_Severity,Después (se confirma en el lugar),No,No,La severidad final se confirma al llegar; la valoración inicial ya está en Dispatch_Priority. Solo existe si hubo accidente.
+Actual_Response_Time_min,Después de la llegada,OBJETIVO,No,Variable objetivo de la regresión; sin accidente vale 0.
+Road_Closure_Duration_min,Después del evento,No,No,Se conoce cuando se reabre la vía.
+rt_atipico_iqr,Después (derivada del objetivo),No,No,Se calculó con el tiempo real de respuesta.
+*_imputado (3 columnas),Antes del despacho,Sí,Sí,Indican que el dato faltaba en la fuente.

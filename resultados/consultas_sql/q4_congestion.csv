@@ -1,0 +1,5 @@
+rango_congestion,registros,accidentes,tasa_accidentes_pct,tiempo_medio_min,velocidad_media_kmh
+1) 0-25,35103,545,1.55,22.47,46.58
+2) 25-50,56234,1264,2.25,22.36,50.27
+3) 50-75,50257,1863,3.71,21.29,48.68
+4) 75-100,57809,4541,7.86,22.05,49.86

@@ -1,0 +1,9 @@
+regla,descripcion,registros_afectados,accion,nota
+L1,Filas duplicadas exactas (mismo Record_ID y mismos valores),597,Eliminar la copia,Record_ID repetidos con valores distintos después de quitar duplicados: 0
+L2,Texto de Weather escrito distinto: ' RAIN' | 'Rain ' | 'rain',4387,Quitar espacios y unificar mayúsculas (trim + initcap),Otras categóricas con espacios sobrantes: 0
+L3,Recorded_Speed_kmh mayor que 250 km/h (valor 999 = código de error),104,Convertir a nulo y luego imputar con la mediana (L6),Registros con exactamente 999: 104
+L4,Valores fuera de rango válido en 15 columnas,0,Eliminar la fila,Hour=0; Month=0; Is_Holiday=0; Speed_Limit_kmh=0; Visibility_m=0; Congestion_Index=0; Driver_Age=0; Driver_Experience_yrs=0; Vehicle_Age_yrs=0; Recorded_Speed_kmh=0; Baseline_Expected_Response_Time_min=0; Accident_Occurred=0; Vehicles_Involved=0; Actual_Response_Time_min=0; Road_Closure_Duration_min=0
+L5,Inconsistencias entre columnas (9 revisiones),0,Eliminar la fila,hora_vs_timestamp=0; fecha_vs_timestamp=0; mes_vs_fecha=0; dia_semana_vs_fecha=0; experiencia_mayor_que_edad_menos_16=0; sin_accidente_con_tiempo=0; accidente_sin_tiempo=0; sin_accidente_con_severidad=0; accidente_sin_prioridad=0
+L6,"Valores nulos: Visibility_m=5079, Driver_Experience_yrs=3986, Recorded_Speed_kmh=104",9169,Numéricas: mediana (Imputer) + columna indicadora; categóricas: 'Desconocido'; sin objetivo: eliminar,"Medianas: Visibility_m=7942.00, Driver_Experience_yrs=9.40, Recorded_Speed_kmh=43.80"
+L7,Atípicos de Actual_Response_Time_min por IQR (solo 8213 filas con accidente),213,Marcar en la columna rt_atipico_iqr (no se eliminan),"Q1=16.30, Q3=26.10, IQR=9.80, límites=[1.60, 40.80] min"
+RESUMEN,Filas en Bronce -> filas en Plata,597,200000 -> 199403,"Por zona: Rural=39575, Suburban=79762, Urban=80066"

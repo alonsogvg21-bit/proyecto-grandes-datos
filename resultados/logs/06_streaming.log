@@ -1,0 +1,27 @@
+# 2026-11-17 20:48:10 | src/06_streaming.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 06_streaming | arranque_spark: 2.94 s
+[tiempo] 06_streaming | carga_modelo_y_datos: 19.83 s
+[productor] lote 0 enviado
+[micro-lote 0] filas=183 procesamiento=3.72 s latencia=5.61 s
+[productor] lote 1 enviado
+[micro-lote 1] filas=207 procesamiento=1.13 s latencia=2.13 s
+[productor] lote 2 enviado
+[micro-lote 2] filas=204 procesamiento=0.97 s latencia=2.21 s
+[productor] lote 3 enviado
+[micro-lote 3] filas=203 procesamiento=0.77 s latencia=2.45 s
+[productor] lote 4 enviado
+[micro-lote 4] filas=192 procesamiento=0.71 s latencia=2.87 s
+[productor] lote 5 enviado
+[micro-lote 5] filas=219 procesamiento=0.85 s latencia=3.43 s
+[productor] lote 6 enviado
+[micro-lote 6] filas=195 procesamiento=0.67 s latencia=1.38 s
+[productor] lote 7 enviado
+[micro-lote 7] filas=173 procesamiento=0.64 s latencia=2.23 s
+[tiempo] 06_streaming | streaming_total: 47.52 s
+[resultado] resultados/streaming/latencias_microlotes.csv (8 filas)
+[resultado] resultados/streaming/progreso_spark.csv (8 filas)
+[resultado] resultados/streaming/resumen.json
+RESUMEN {'es_simulacion': True, 'descripcion': 'Archivos JSON en una carpeta de HDFS simulan llamadas que llegan; en producción la fuente sería Apache Kafka.', 'modelo': 'hdfs://namenode:8020/bigdata/proyecto/modelos/regresion_LR_con_expected', 'lotes_enviados': 8, 'segundos_entre_lotes': 5, 'trigger': '2 seconds', 'filas_enviadas': 1576, 'filas_con_prediccion': 1576, 'micro_lotes_con_datos': 8, 'latencia_mediana_s': 2.337, 'latencia_max_s': 5.614, 'latencia_min_s': 1.383, 'procesamiento_mediana_s': 0.811, 'mae_predicciones_streaming': 2.4238, 'nota_mae': 'Debe coincidir con el MAE del mismo modelo en lote (resultados/modelos/metricas_regresion.csv).'}
+[resultado] resultados/metricas_spark/06_streaming.csv (115 filas)
+[ui] aplicación abierta 60 s en http://localhost:4041
+[fin] ok

@@ -1,0 +1,53 @@
+# Archivo de sobrescritura del proyecto. NO reemplaza el docker-compose.yml de las prácticas:
+# se combina con él al levantar el clúster:
+#   docker compose -f C:\bigdata\spark-cluster\docker-compose.yml -f C:\proyectos\proyecto-grandes-datos\docker\docker-compose.proyecto.yml up -d
+# Segundo worker (solo para la prueba de escalabilidad):
+#   ... --profile dos-workers up -d
+services:
+  spark-master:
+    image: proyecto-spark:3.5.9-numpy
+    ports:
+      - "4041:4040"   # UI de la aplicación: en el proyecto el driver corre en spark-master
+    volumes:
+      - C:/proyectos/proyecto-grandes-datos:/opt/proyecto
+    networks: !override [hdfs-net]   # solo la red de HDFS (bitácora R10 y R13)
+
+  spark-worker:
+    image: proyecto-spark:3.5.9-numpy
+    volumes:
+      - C:/proyectos/proyecto-grandes-datos:/opt/proyecto
+    networks: !override [hdfs-net]
+
+  spark-worker-2:
+    profiles: ["dos-workers"]
+    image: proyecto-spark:3.5.9-numpy
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    restart: "no"
+    depends_on:
+      - spark-master
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+      - --host
+      - spark-worker-2
+      - --port
+      - "7078"
+      - --webui-port
+      - "8081"
+      - --cores
+      - "2"
+      - --memory
+      - "1G"
+    ports:
+      - "8082:8081"
+    volumes:
+      - C:/proyectos/proyecto-grandes-datos:/opt/proyecto
+      - C:/bigdata/spark-cluster/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+    networks: !override [hdfs-net]
+
+networks:
+  hdfs-net:
+    external: true
+    name: hdfs-cluster_default

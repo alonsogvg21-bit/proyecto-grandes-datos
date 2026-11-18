@@ -1,0 +1,8 @@
+fecha,script,etapa,segundos,filas,nota
+2026-11-18T01:01:00,01_ingesta,arranque_spark,3.134,,
+2026-11-18T01:01:26,01_ingesta,lectura_csv_inferSchema_mediana3,2.287,200000,
+2026-11-18T01:01:26,01_ingesta,lectura_csv_esquema_explicito_mediana3,1.012,200000,
+2026-11-18T01:01:31,01_ingesta,sim_exportar_json_csv,4.93,,
+2026-11-18T01:01:35,01_ingesta,sim_leer_y_unir_join,3.72,201194,
+2026-11-18T01:02:26,01_ingesta,escritura_bronce_parquet,4.672,,
+2026-11-18T01:02:30,01_ingesta,validacion_bronce,3.179,200000,

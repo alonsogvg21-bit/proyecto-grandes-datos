@@ -1,0 +1,29 @@
+SELECT Weather, COUNT(*) n, AVG(Actual_Response_Time_min) t FROM trafico_plano WHERE Area_Type = 'Rural' AND Accident_Occurred = 1 GROUP BY Weather
+
+== Parsed Logical Plan ==
+'Aggregate ['Weather], ['Weather, 'COUNT(1) AS n#944, 'AVG('Actual_Response_Time_min) AS t#945]
++- 'Filter (('Area_Type = Rural) AND ('Accident_Occurred = 1))
+   +- 'UnresolvedRelation [trafico_plano], [], false
+
+== Analyzed Logical Plan ==
+Weather: string, n: bigint, t: double
+Aggregate [Weather#767], [Weather#767, count(1) AS n#944L, avg(Actual_Response_Time_min#782) AS t#945]
++- Filter ((Area_Type#798 = Rural) AND (Accident_Occurred#777 = 1))
+   +- SubqueryAlias trafico_plano
+      +- View (`trafico_plano`, [Record_ID#756,Timestamp#757,Date#758,Hour#759,Month#760,Day_of_Week#761,Time_of_Day#762,Is_Holiday#763,Road_Type#764,Intersection_Type#765,Speed_Limit_kmh#766,Weather#767,Road_Condition#768,Visibility_m#769,Congestion_Index#770,Vehicle_Type#771,Driver_Age#772,Driver_Experience_yrs#773,Vehicle_Age_yrs#774,Recorded_Speed_kmh#775,Baseline_Expected_Response_Time_min#776,Accident_Occurred#777,Collision_Type#778,Vehicles_Involved#779,Accident_Severity#780,Dispatch_Priority#781,Actual_Response_Time_min#782,Road_Closure_Duration_min#783,Visibility_m_imputado#784,Driver_Experience_yrs_imputado#785,Recorded_Speed_kmh_imputado#786,rt_atipico_iqr#787,hora_pico#788,fin_de_semana#789,clima_adverso#790,via_peligrosa#791,visibilidad_baja#792,congestion_alta#793,exceso_velocidad#794,franja_horaria#795,hora_sin#796,hora_cos#797,Area_Type#798])
+         +- Relation [Record_ID#756,Timestamp#757,Date#758,Hour#759,Month#760,Day_of_Week#761,Time_of_Day#762,Is_Holiday#763,Road_Type#764,Intersection_Type#765,Speed_Limit_kmh#766,Weather#767,Road_Condition#768,Visibility_m#769,Congestion_Index#770,Vehicle_Type#771,Driver_Age#772,Driver_Experience_yrs#773,Vehicle_Age_yrs#774,Recorded_Speed_kmh#775,Baseline_Expected_Response_Time_min#776,Accident_Occurred#777,Collision_Type#778,Vehicles_Involved#779,... 19 more fields] parquet
+
+== Optimized Logical Plan ==
+Aggregate [Weather#767], [Weather#767, count(1) AS n#944L, avg(Actual_Response_Time_min#782) AS t#945]
++- Project [Weather#767, Actual_Response_Time_min#782]
+   +- Filter ((isnotnull(Area_Type#798) AND isnotnull(Accident_Occurred#777)) AND ((Area_Type#798 = Rural) AND (Accident_Occurred#777 = 1)))
+      +- Relation [Record_ID#756,Timestamp#757,Date#758,Hour#759,Month#760,Day_of_Week#761,Time_of_Day#762,Is_Holiday#763,Road_Type#764,Intersection_Type#765,Speed_Limit_kmh#766,Weather#767,Road_Condition#768,Visibility_m#769,Congestion_Index#770,Vehicle_Type#771,Driver_Age#772,Driver_Experience_yrs#773,Vehicle_Age_yrs#774,Recorded_Speed_kmh#775,Baseline_Expected_Response_Time_min#776,Accident_Occurred#777,Collision_Type#778,Vehicles_Involved#779,... 19 more fields] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[Weather#767], functions=[count(1), avg(Actual_Response_Time_min#782)], output=[Weather#767, n#944L, t#945])
+   +- Exchange hashpartitioning(Weather#767, 4), ENSURE_REQUIREMENTS, [plan_id=1387]
+      +- HashAggregate(keys=[Weather#767], functions=[partial_count(1), partial_avg(Actual_Response_Time_min#782)], output=[Weather#767, count#954L, sum#955, count#956L])
+         +- Project [Weather#767, Actual_Response_Time_min#782]
+            +- Filter (((isnotnull(Area_Type#798) AND isnotnull(Accident_Occurred#777)) AND (Area_Type#798 = Rural)) AND (Accident_Occurred#777 = 1))
+               +- FileScan parquet [Weather#767,Accident_Occurred#777,Actual_Response_Time_min#782,Area_Type#798] Batched: true, DataFilters: [isnotnull(Area_Type#798), isnotnull(Accident_Occurred#777), (Area_Type#798 = Rural), (Accident_O..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:8020/bigdata/proyecto/oro/_analitica_sin_particion], PartitionFilters: [], PushedFilters: [IsNotNull(Area_Type), IsNotNull(Accident_Occurred), EqualTo(Area_Type,Rural), EqualTo(Accident_O..., ReadSchema: struct<Weather:string,Accident_Occurred:int,Actual_Response_Time_min:double,Area_Type:string>

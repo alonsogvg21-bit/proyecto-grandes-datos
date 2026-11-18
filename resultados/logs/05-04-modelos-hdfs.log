@@ -1,0 +1,11 @@
+# 2026-11-17 20:39:11
+$ docker exec hadoop-namenode hdfs dfs -ls /bigdata/proyecto/modelos
+Found 8 items
+drwxr-xr-x   - spark supergroup          0 2026-11-18 02:38 /bigdata/proyecto/modelos/clasificacion_GBT
+drwxr-xr-x   - spark supergroup          0 2026-11-18 02:33 /bigdata/proyecto/modelos/clasificacion_LogReg
+drwxr-xr-x   - spark supergroup          0 2026-11-18 02:16 /bigdata/proyecto/modelos/regresion_GBT_con_expected
+drwxr-xr-x   - spark supergroup          0 2026-11-18 02:30 /bigdata/proyecto/modelos/regresion_GBT_sin_expected
+drwxr-xr-x   - spark supergroup          0 2026-11-18 02:00 /bigdata/proyecto/modelos/regresion_LR_con_expected
+drwxr-xr-x   - spark supergroup          0 2026-11-18 02:17 /bigdata/proyecto/modelos/regresion_LR_sin_expected
+drwxr-xr-x   - spark supergroup          0 2026-11-18 02:03 /bigdata/proyecto/modelos/regresion_RF_con_expected
+drwxr-xr-x   - spark supergroup          0 2026-11-18 02:22 /bigdata/proyecto/modelos/regresion_RF_sin_expected

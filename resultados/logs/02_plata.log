@@ -1,0 +1,25 @@
+# 2026-11-17 19:10:36 | src/02_plata.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 02_plata | arranque_spark: 2.70 s
+[tiempo] 02_plata | calentamiento_jvm: 12.69 s
+[tiempo] 02_plata | lectura_bronce: 1.33 s
+[tiempo] 02_plata | limpieza_reglas: 31.62 s
+[tiempo] 02_plata | estrategia_nulos: 13.67 s
+[tiempo] 02_plata | atipicos_iqr: 3.18 s
+[tiempo] 02_plata | escritura_plata_particionada: 6.94 s
+[resultado] resultados/limpieza_reglas.csv (8 filas)
+[resultado] resultados/nulos_estrategia_datos_reales.json
+[resultado] resultados/resumen_plata.json
+[tiempo] 02_plata | prueba_nulos_inyectados_5pct: 6.76 s
+[resultado] resultados/prueba_nulos_inyectados.json
+L1: 597 | Filas duplicadas exactas (mismo Record_ID y mismos valores) | Record_ID repetidos con valores distintos después de quitar duplicados: 0
+L2: 4387 | Texto de Weather escrito distinto: ' RAIN' | 'Rain ' | 'rain' | Otras categóricas con espacios sobrantes: 0
+L3: 104 | Recorded_Speed_kmh mayor que 250 km/h (valor 999 = código de error) | Registros con exactamente 999: 104
+L4: 0 | Valores fuera de rango válido en 15 columnas | Hour=0; Month=0; Is_Holiday=0; Speed_Limit_kmh=0; Visibility_m=0; Congestion_Index=0; Driver_Age=0; Driver_Experience_yrs=0; Vehicle_Age_yrs=0; Record
+L5: 0 | Inconsistencias entre columnas (9 revisiones) | hora_vs_timestamp=0; fecha_vs_timestamp=0; mes_vs_fecha=0; dia_semana_vs_fecha=0; experiencia_mayor_que_edad_menos_16=0; sin_accidente_con_tiempo=0; a
+L6: 9169 | Valores nulos: Visibility_m=5079, Driver_Experience_yrs=3986, Recorded_Speed_kmh=104 | Medianas: Visibility_m=7942.00, Driver_Experience_yrs=9.40, Recorded_Speed_kmh=43.80
+L7: 213 | Atípicos de Actual_Response_Time_min por IQR (solo 8213 filas con accidente) | Q1=16.30, Q3=26.10, IQR=9.80, límites=[1.60, 40.80] min
+RESUMEN: 597 | Filas en Bronce -> filas en Plata | Por zona: Rural=39575, Suburban=79762, Urban=80066
+PRUEBA nulos antes: {'Congestion_Index': 10071, 'Recorded_Speed_kmh': 10041, 'Visibility_m': 9910, 'Weather': 9953, 'Road_Condition': 10050, 'Actual_Response_Time_min': 10096}
+PRUEBA nulos despues: {'Congestion_Index': 0, 'Recorded_Speed_kmh': 0, 'Visibility_m': 0, 'Weather': 0, 'Road_Condition': 0, 'Actual_Response_Time_min': 0} | eliminadas sin objetivo: 10096
+PRUEBA error imputación: {'Congestion_Index': {'valores_imputados': 9557, 'error_medio_absoluto': 24.762, 'desviacion_estandar_real': 28.803}, 'Recorded_Speed_kmh': {'valores_imputados': 9541, 'error_medio_absoluto': 18.409, 'desviacion_estandar_real': 23.651}, 'Visibility_m': {'valores_imputados': 9368, 'error_medio_absoluto': 3980.519, 'desviacion_estandar_real': 4486.76}}
+[resultado] resultados/metricas_spark/02_plata.csv (153 filas)

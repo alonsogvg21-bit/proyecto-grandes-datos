@@ -1,0 +1,227 @@
+SELECT Road_Condition AS superficie,
+               COUNT(*) AS accidentes,
+               ROUND(AVG(Actual_Response_Time_min), 2) AS tiempo_medio_min,
+               ROUND(AVG(Actual_Response_Time_min) - (SELECT AVG(Actual_Response_Time_min) FROM accidentes), 2)
+                   AS diferencia_vs_promedio_min
+        FROM accidentes
+        GROUP BY Road_Condition
+        ORDER BY tiempo_medio_min DESC
+
+== Physical Plan ==
+AdaptiveSparkPlan (21)
++- == Final Plan ==
+   * Sort (13)
+   +- AQEShuffleRead (12)
+      +- ShuffleQueryStage (11), Statistics(sizeInBytes=248.0 B, rowCount=5)
+         +- Exchange (10)
+            +- * HashAggregate (9)
+               +- AQEShuffleRead (8)
+                  +- ShuffleQueryStage (7), Statistics(sizeInBytes=496.0 B, rowCount=10)
+                     +- Exchange (6)
+                        +- * HashAggregate (5)
+                           +- * Project (4)
+                              +- * Filter (3)
+                                 +- * ColumnarToRow (2)
+                                    +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (20)
+   +- Exchange (19)
+      +- HashAggregate (18)
+         +- Exchange (17)
+            +- HashAggregate (16)
+               +- Project (15)
+                  +- Filter (14)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [4]: [Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/bigdata/proyecto/oro/analitica]
+PushedFilters: [IsNotNull(Accident_Occurred), EqualTo(Accident_Occurred,1)]
+ReadSchema: struct<Road_Condition:string,Accident_Occurred:int,Actual_Response_Time_min:double>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(3) Filter [codegen id : 1]
+Input [4]: [Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+Condition : (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+
+(4) Project [codegen id : 1]
+Output [2]: [Road_Condition#12, Actual_Response_Time_min#26]
+Input [4]: [Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(5) HashAggregate [codegen id : 1]
+Input [2]: [Road_Condition#12, Actual_Response_Time_min#26]
+Keys [1]: [Road_Condition#12]
+Functions [2]: [partial_count(1), partial_avg(Actual_Response_Time_min#26)]
+Aggregate Attributes [3]: [count#415L, sum#416, count#417L]
+Results [4]: [Road_Condition#12, count#418L, sum#419, count#420L]
+
+(6) Exchange
+Input [4]: [Road_Condition#12, count#418L, sum#419, count#420L]
+Arguments: hashpartitioning(Road_Condition#12, 4), ENSURE_REQUIREMENTS, [plan_id=300]
+
+(7) ShuffleQueryStage
+Output [4]: [Road_Condition#12, count#418L, sum#419, count#420L]
+Arguments: 0
+
+(8) AQEShuffleRead
+Input [4]: [Road_Condition#12, count#418L, sum#419, count#420L]
+Arguments: coalesced
+
+(9) HashAggregate [codegen id : 2]
+Input [4]: [Road_Condition#12, count#418L, sum#419, count#420L]
+Keys [1]: [Road_Condition#12]
+Functions [2]: [count(1), avg(Actual_Response_Time_min#26)]
+Aggregate Attributes [2]: [count(1)#363L, avg(Actual_Response_Time_min#26)#364]
+Results [4]: [Road_Condition#12 AS superficie#358, count(1)#363L AS accidentes#359L, round(avg(Actual_Response_Time_min#26)#364, 2) AS tiempo_medio_min#360, round((avg(Actual_Response_Time_min#26)#364 - Subquery subquery#361, [id=#257]), 2) AS diferencia_vs_promedio_min#362]
+
+(10) Exchange
+Input [4]: [superficie#358, accidentes#359L, tiempo_medio_min#360, diferencia_vs_promedio_min#362]
+Arguments: rangepartitioning(tiempo_medio_min#360 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=332]
+
+(11) ShuffleQueryStage
+Output [4]: [superficie#358, accidentes#359L, tiempo_medio_min#360, diferencia_vs_promedio_min#362]
+Arguments: 1
+
+(12) AQEShuffleRead
+Input [4]: [superficie#358, accidentes#359L, tiempo_medio_min#360, diferencia_vs_promedio_min#362]
+Arguments: coalesced
+
+(13) Sort [codegen id : 3]
+Input [4]: [superficie#358, accidentes#359L, tiempo_medio_min#360, diferencia_vs_promedio_min#362]
+Arguments: [tiempo_medio_min#360 DESC NULLS LAST], true, 0
+
+(14) Filter
+Input [4]: [Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+Condition : (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+
+(15) Project
+Output [2]: [Road_Condition#12, Actual_Response_Time_min#26]
+Input [4]: [Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(16) HashAggregate
+Input [2]: [Road_Condition#12, Actual_Response_Time_min#26]
+Keys [1]: [Road_Condition#12]
+Functions [2]: [partial_count(1), partial_avg(Actual_Response_Time_min#26)]
+Aggregate Attributes [3]: [count#415L, sum#416, count#417L]
+Results [4]: [Road_Condition#12, count#418L, sum#419, count#420L]
+
+(17) Exchange
+Input [4]: [Road_Condition#12, count#418L, sum#419, count#420L]
+Arguments: hashpartitioning(Road_Condition#12, 4), ENSURE_REQUIREMENTS, [plan_id=261]
+
+(18) HashAggregate
+Input [4]: [Road_Condition#12, count#418L, sum#419, count#420L]
+Keys [1]: [Road_Condition#12]
+Functions [2]: [count(1), avg(Actual_Response_Time_min#26)]
+Aggregate Attributes [2]: [count(1)#363L, avg(Actual_Response_Time_min#26)#364]
+Results [4]: [Road_Condition#12 AS superficie#358, count(1)#363L AS accidentes#359L, round(avg(Actual_Response_Time_min#26)#364, 2) AS tiempo_medio_min#360, round((avg(Actual_Response_Time_min#26)#364 - Subquery subquery#361, [id=#257]), 2) AS diferencia_vs_promedio_min#362]
+
+(19) Exchange
+Input [4]: [superficie#358, accidentes#359L, tiempo_medio_min#360, diferencia_vs_promedio_min#362]
+Arguments: rangepartitioning(tiempo_medio_min#360 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=274]
+
+(20) Sort
+Input [4]: [superficie#358, accidentes#359L, tiempo_medio_min#360, diferencia_vs_promedio_min#362]
+Arguments: [tiempo_medio_min#360 DESC NULLS LAST], true, 0
+
+(21) AdaptiveSparkPlan
+Output [4]: [superficie#358, accidentes#359L, tiempo_medio_min#360, diferencia_vs_promedio_min#362]
+Arguments: isFinalPlan=true
+
+===== Subqueries =====
+
+Subquery:1 Hosting operator id = 9 Hosting Expression = Subquery subquery#361, [id=#257]
+AdaptiveSparkPlan (35)
++- == Final Plan ==
+   * HashAggregate (29)
+   +- ShuffleQueryStage (28), Statistics(sizeInBytes=48.0 B, rowCount=2)
+      +- Exchange (27)
+         +- * HashAggregate (26)
+            +- * Project (25)
+               +- * Filter (24)
+                  +- * ColumnarToRow (23)
+                     +- Scan parquet  (22)
++- == Initial Plan ==
+   HashAggregate (34)
+   +- Exchange (33)
+      +- HashAggregate (32)
+         +- Project (31)
+            +- Filter (30)
+               +- Scan parquet  (22)
+
+
+(22) Scan parquet 
+Output [3]: [Accident_Occurred#389, Actual_Response_Time_min#394, Area_Type#410]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/bigdata/proyecto/oro/analitica]
+PushedFilters: [IsNotNull(Accident_Occurred), EqualTo(Accident_Occurred,1)]
+ReadSchema: struct<Accident_Occurred:int,Actual_Response_Time_min:double>
+
+(23) ColumnarToRow [codegen id : 1]
+Input [3]: [Accident_Occurred#389, Actual_Response_Time_min#394, Area_Type#410]
+
+(24) Filter [codegen id : 1]
+Input [3]: [Accident_Occurred#389, Actual_Response_Time_min#394, Area_Type#410]
+Condition : (isnotnull(Accident_Occurred#389) AND (Accident_Occurred#389 = 1))
+
+(25) Project [codegen id : 1]
+Output [1]: [Actual_Response_Time_min#394]
+Input [3]: [Accident_Occurred#389, Actual_Response_Time_min#394, Area_Type#410]
+
+(26) HashAggregate [codegen id : 1]
+Input [1]: [Actual_Response_Time_min#394]
+Keys: []
+Functions [1]: [partial_avg(Actual_Response_Time_min#394)]
+Aggregate Attributes [2]: [sum#421, count#422L]
+Results [2]: [sum#423, count#424L]
+
+(27) Exchange
+Input [2]: [sum#423, count#424L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=354]
+
+(28) ShuffleQueryStage
+Output [2]: [sum#423, count#424L]
+Arguments: 0
+
+(29) HashAggregate [codegen id : 2]
+Input [2]: [sum#423, count#424L]
+Keys: []
+Functions [1]: [avg(Actual_Response_Time_min#394)]
+Aggregate Attributes [1]: [avg(Actual_Response_Time_min#394)#366]
+Results [1]: [avg(Actual_Response_Time_min#394)#366 AS avg(Actual_Response_Time_min)#367]
+
+(30) Filter
+Input [3]: [Accident_Occurred#389, Actual_Response_Time_min#394, Area_Type#410]
+Condition : (isnotnull(Accident_Occurred#389) AND (Accident_Occurred#389 = 1))
+
+(31) Project
+Output [1]: [Actual_Response_Time_min#394]
+Input [3]: [Accident_Occurred#389, Actual_Response_Time_min#394, Area_Type#410]
+
+(32) HashAggregate
+Input [1]: [Actual_Response_Time_min#394]
+Keys: []
+Functions [1]: [partial_avg(Actual_Response_Time_min#394)]
+Aggregate Attributes [2]: [sum#421, count#422L]
+Results [2]: [sum#423, count#424L]
+
+(33) Exchange
+Input [2]: [sum#423, count#424L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=255]
+
+(34) HashAggregate
+Input [2]: [sum#423, count#424L]
+Keys: []
+Functions [1]: [avg(Actual_Response_Time_min#394)]
+Aggregate Attributes [1]: [avg(Actual_Response_Time_min#394)#366]
+Results [1]: [avg(Actual_Response_Time_min#394)#366 AS avg(Actual_Response_Time_min)#367]
+
+(35) AdaptiveSparkPlan
+Output [1]: [avg(Actual_Response_Time_min)#367]
+Arguments: isFinalPlan=true
+
+

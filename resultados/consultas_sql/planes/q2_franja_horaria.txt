@@ -1,0 +1,133 @@
+SELECT franja_horaria, hora_pico,
+               COUNT(*) AS accidentes,
+               ROUND(AVG(Actual_Response_Time_min), 2) AS tiempo_medio_min,
+               ROUND(STDDEV(Actual_Response_Time_min), 2) AS desviacion_min
+        FROM accidentes
+        GROUP BY franja_horaria, hora_pico
+        ORDER BY tiempo_medio_min DESC
+
+== Physical Plan ==
+AdaptiveSparkPlan (21)
++- == Final Plan ==
+   * Sort (13)
+   +- AQEShuffleRead (12)
+      +- ShuffleQueryStage (11), Statistics(sizeInBytes=448.0 B, rowCount=7)
+         +- Exchange (10)
+            +- * HashAggregate (9)
+               +- AQEShuffleRead (8)
+                  +- ShuffleQueryStage (7), Statistics(sizeInBytes=1232.0 B, rowCount=14)
+                     +- Exchange (6)
+                        +- * HashAggregate (5)
+                           +- * Project (4)
+                              +- * Filter (3)
+                                 +- * ColumnarToRow (2)
+                                    +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (20)
+   +- Exchange (19)
+      +- HashAggregate (18)
+         +- Exchange (17)
+            +- HashAggregate (16)
+               +- Project (15)
+                  +- Filter (14)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [Accident_Occurred#21, Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39, Area_Type#42]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/bigdata/proyecto/oro/analitica]
+PushedFilters: [IsNotNull(Accident_Occurred), EqualTo(Accident_Occurred,1)]
+ReadSchema: struct<Accident_Occurred:int,Actual_Response_Time_min:double,hora_pico:int,franja_horaria:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [5]: [Accident_Occurred#21, Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39, Area_Type#42]
+
+(3) Filter [codegen id : 1]
+Input [5]: [Accident_Occurred#21, Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39, Area_Type#42]
+Condition : (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+
+(4) Project [codegen id : 1]
+Output [3]: [Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39]
+Input [5]: [Accident_Occurred#21, Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39, Area_Type#42]
+
+(5) HashAggregate [codegen id : 1]
+Input [3]: [Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39]
+Keys [2]: [franja_horaria#39, hora_pico#32]
+Functions [3]: [partial_count(1), partial_avg(Actual_Response_Time_min#26), partial_stddev(Actual_Response_Time_min#26)]
+Aggregate Attributes [6]: [count#296L, sum#297, count#298L, n#274, avg#275, m2#276]
+Results [8]: [franja_horaria#39, hora_pico#32, count#299L, sum#300, count#301L, n#279, avg#280, m2#281]
+
+(6) Exchange
+Input [8]: [franja_horaria#39, hora_pico#32, count#299L, sum#300, count#301L, n#279, avg#280, m2#281]
+Arguments: hashpartitioning(franja_horaria#39, hora_pico#32, 4), ENSURE_REQUIREMENTS, [plan_id=176]
+
+(7) ShuffleQueryStage
+Output [8]: [franja_horaria#39, hora_pico#32, count#299L, sum#300, count#301L, n#279, avg#280, m2#281]
+Arguments: 0
+
+(8) AQEShuffleRead
+Input [8]: [franja_horaria#39, hora_pico#32, count#299L, sum#300, count#301L, n#279, avg#280, m2#281]
+Arguments: coalesced
+
+(9) HashAggregate [codegen id : 2]
+Input [8]: [franja_horaria#39, hora_pico#32, count#299L, sum#300, count#301L, n#279, avg#280, m2#281]
+Keys [2]: [franja_horaria#39, hora_pico#32]
+Functions [3]: [count(1), avg(Actual_Response_Time_min#26), stddev(Actual_Response_Time_min#26)]
+Aggregate Attributes [3]: [count(1)#272L, avg(Actual_Response_Time_min#26)#273, stddev(Actual_Response_Time_min#26)#282]
+Results [5]: [franja_horaria#39, hora_pico#32, count(1)#272L AS accidentes#269L, round(avg(Actual_Response_Time_min#26)#273, 2) AS tiempo_medio_min#270, round(stddev(Actual_Response_Time_min#26)#282, 2) AS desviacion_min#271]
+
+(10) Exchange
+Input [5]: [franja_horaria#39, hora_pico#32, accidentes#269L, tiempo_medio_min#270, desviacion_min#271]
+Arguments: rangepartitioning(tiempo_medio_min#270 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=208]
+
+(11) ShuffleQueryStage
+Output [5]: [franja_horaria#39, hora_pico#32, accidentes#269L, tiempo_medio_min#270, desviacion_min#271]
+Arguments: 1
+
+(12) AQEShuffleRead
+Input [5]: [franja_horaria#39, hora_pico#32, accidentes#269L, tiempo_medio_min#270, desviacion_min#271]
+Arguments: coalesced
+
+(13) Sort [codegen id : 3]
+Input [5]: [franja_horaria#39, hora_pico#32, accidentes#269L, tiempo_medio_min#270, desviacion_min#271]
+Arguments: [tiempo_medio_min#270 DESC NULLS LAST], true, 0
+
+(14) Filter
+Input [5]: [Accident_Occurred#21, Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39, Area_Type#42]
+Condition : (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+
+(15) Project
+Output [3]: [Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39]
+Input [5]: [Accident_Occurred#21, Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39, Area_Type#42]
+
+(16) HashAggregate
+Input [3]: [Actual_Response_Time_min#26, hora_pico#32, franja_horaria#39]
+Keys [2]: [franja_horaria#39, hora_pico#32]
+Functions [3]: [partial_count(1), partial_avg(Actual_Response_Time_min#26), partial_stddev(Actual_Response_Time_min#26)]
+Aggregate Attributes [6]: [count#296L, sum#297, count#298L, n#274, avg#275, m2#276]
+Results [8]: [franja_horaria#39, hora_pico#32, count#299L, sum#300, count#301L, n#279, avg#280, m2#281]
+
+(17) Exchange
+Input [8]: [franja_horaria#39, hora_pico#32, count#299L, sum#300, count#301L, n#279, avg#280, m2#281]
+Arguments: hashpartitioning(franja_horaria#39, hora_pico#32, 4), ENSURE_REQUIREMENTS, [plan_id=147]
+
+(18) HashAggregate
+Input [8]: [franja_horaria#39, hora_pico#32, count#299L, sum#300, count#301L, n#279, avg#280, m2#281]
+Keys [2]: [franja_horaria#39, hora_pico#32]
+Functions [3]: [count(1), avg(Actual_Response_Time_min#26), stddev(Actual_Response_Time_min#26)]
+Aggregate Attributes [3]: [count(1)#272L, avg(Actual_Response_Time_min#26)#273, stddev(Actual_Response_Time_min#26)#282]
+Results [5]: [franja_horaria#39, hora_pico#32, count(1)#272L AS accidentes#269L, round(avg(Actual_Response_Time_min#26)#273, 2) AS tiempo_medio_min#270, round(stddev(Actual_Response_Time_min#26)#282, 2) AS desviacion_min#271]
+
+(19) Exchange
+Input [5]: [franja_horaria#39, hora_pico#32, accidentes#269L, tiempo_medio_min#270, desviacion_min#271]
+Arguments: rangepartitioning(tiempo_medio_min#270 DESC NULLS LAST, 4), ENSURE_REQUIREMENTS, [plan_id=150]
+
+(20) Sort
+Input [5]: [franja_horaria#39, hora_pico#32, accidentes#269L, tiempo_medio_min#270, desviacion_min#271]
+Arguments: [tiempo_medio_min#270 DESC NULLS LAST], true, 0
+
+(21) AdaptiveSparkPlan
+Output [5]: [franja_horaria#39, hora_pico#32, accidentes#269L, tiempo_medio_min#270, desviacion_min#271]
+Arguments: isFinalPlan=true
+

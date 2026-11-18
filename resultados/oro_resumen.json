@@ -1,0 +1,114 @@
+{
+  "filas_oro_analitica": 199403,
+  "regresion": {
+    "train": 6637,
+    "test": 1576,
+    "semilla": 42
+  },
+  "clasificacion": {
+    "train": 159520,
+    "test": 39883,
+    "pct_positivos_train": 4.104,
+    "pct_positivos_test": 4.177,
+    "semilla": 42,
+    "estratificada": true
+  },
+  "pct_filas_con_variable_derivada_en_1": {
+    "hora_pico": 53.95,
+    "fin_de_semana": 20.96,
+    "clima_adverso": 42.43,
+    "via_peligrosa": 40.78,
+    "visibilidad_baja": 13.89,
+    "congestion_alta": 28.99,
+    "exceso_velocidad": 23.77
+  },
+  "franja_horaria": {
+    "Madrugada (0-5)": 19363,
+    "Tarde (12-17)": 67447,
+    "Noche (18-23)": 41103,
+    "Mañana (6-11)": 71490
+  },
+  "time_of_day_vs_hora": [
+    {
+      "Time_of_Day": "Morning Peak",
+      "hora_min": 6,
+      "hora_max": 9,
+      "filas": 51733
+    },
+    {
+      "Time_of_Day": "Night",
+      "hora_min": 0,
+      "hora_max": 23,
+      "filas": 32504
+    },
+    {
+      "Time_of_Day": "Midday",
+      "hora_min": 10,
+      "hora_max": 15,
+      "filas": 59317
+    },
+    {
+      "Time_of_Day": "Evening Peak",
+      "hora_min": 16,
+      "hora_max": 19,
+      "filas": 55849
+    }
+  ],
+  "pipelines": {
+    "regresion_con_expected": {
+      "categoricas": 11,
+      "numericas": 24,
+      "tamano_vector": 82,
+      "categorias_por_columna": {
+        "Day_of_Week": 7,
+        "Time_of_Day": 4,
+        "franja_horaria": 4,
+        "Area_Type": 3,
+        "Road_Type": 4,
+        "Intersection_Type": 4,
+        "Weather": 4,
+        "Road_Condition": 5,
+        "Vehicle_Type": 5,
+        "Collision_Type": 4,
+        "Dispatch_Priority": 3
+      },
+      "ejemplo_no_ceros": 24
+    },
+    "regresion_sin_expected": {
+      "categoricas": 11,
+      "numericas": 23,
+      "tamano_vector": 81,
+      "categorias_por_columna": {
+        "Day_of_Week": 7,
+        "Time_of_Day": 4,
+        "franja_horaria": 4,
+        "Area_Type": 3,
+        "Road_Type": 4,
+        "Intersection_Type": 4,
+        "Weather": 4,
+        "Road_Condition": 5,
+        "Vehicle_Type": 5,
+        "Collision_Type": 4,
+        "Dispatch_Priority": 3
+      },
+      "ejemplo_no_ceros": 23
+    },
+    "clasificacion": {
+      "categoricas": 9,
+      "numericas": 22,
+      "tamano_vector": 71,
+      "categorias_por_columna": {
+        "Day_of_Week": 7,
+        "Time_of_Day": 4,
+        "franja_horaria": 4,
+        "Area_Type": 3,
+        "Road_Type": 4,
+        "Intersection_Type": 4,
+        "Weather": 4,
+        "Road_Condition": 5,
+        "Vehicle_Type": 5
+      },
+      "ejemplo_no_ceros": 20
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[
+  "fig01_tiempos_etapas",
+  "fig02_csv_vs_parquet",
+  "fig03_tiempo_clima_zona",
+  "fig04_superficie_franja",
+  "fig05_congestion",
+  "fig06_optimizaciones_sql",
+  "fig07_comparacion_modelos",
+  "fig08_importancia_variables",
+  "fig09_sesgo_zona",
+  "fig10_escalabilidad_nucleos",
+  "fig11_escalabilidad_volumen",
+  "fig12_streaming_latencia",
+  "fig13_memoria"
+]

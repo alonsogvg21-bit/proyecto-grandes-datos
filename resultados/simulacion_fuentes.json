@@ -1,0 +1,18 @@
+{
+  "es_simulacion": true,
+  "descripcion": "Las columnas de clima se exportaron a JSON Lines y el resto a CSV; luego se leyeron por separado y se unieron con un join por Record_ID.",
+  "ruta_json": "hdfs://namenode:8020/bigdata/proyecto/raw/simulacion/clima_jsonl",
+  "ruta_csv": "hdfs://namenode:8020/bigdata/proyecto/raw/simulacion/resto_csv",
+  "columnas_json": [
+    "Record_ID",
+    "Weather",
+    "Visibility_m"
+  ],
+  "n_columnas_csv": 27,
+  "filas_unidas": 201194,
+  "filas_distintas_vs_original": 1194,
+  "nota_duplicados": "Los Record_ID repetidos (filas duplicadas exactas) se multiplican en el join: cada ID con 2 copias genera 4 filas.",
+  "filas_unidas_sin_duplicados": 199403,
+  "filas_distintas_vs_original_sin_duplicados": 0,
+  "segundos_join": 3.645
+}

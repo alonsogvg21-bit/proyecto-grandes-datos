@@ -1,0 +1,49 @@
+{
+  "filas_entrada": 199403,
+  "nulos_antes": {
+    "Congestion_Index": 10071,
+    "Recorded_Speed_kmh": 10041,
+    "Visibility_m": 9910,
+    "Weather": 9953,
+    "Road_Condition": 10050,
+    "Actual_Response_Time_min": 10096
+  },
+  "filas_eliminadas_sin_objetivo": 10096,
+  "medianas": {
+    "Congestion_Index": 53.6,
+    "Recorded_Speed_kmh": 43.8,
+    "Visibility_m": 7942.0
+  },
+  "nulos_despues": {
+    "Congestion_Index": 0,
+    "Recorded_Speed_kmh": 0,
+    "Visibility_m": 0,
+    "Weather": 0,
+    "Road_Condition": 0,
+    "Actual_Response_Time_min": 0
+  },
+  "filas_salida": 189307,
+  "error_imputacion_vs_valor_real": {
+    "Congestion_Index": {
+      "valores_imputados": 9557,
+      "error_medio_absoluto": 24.762,
+      "desviacion_estandar_real": 28.803
+    },
+    "Recorded_Speed_kmh": {
+      "valores_imputados": 9541,
+      "error_medio_absoluto": 18.409,
+      "desviacion_estandar_real": 23.651
+    },
+    "Visibility_m": {
+      "valores_imputados": 9368,
+      "error_medio_absoluto": 3980.519,
+      "desviacion_estandar_real": 4486.76
+    }
+  },
+  "categoricas_desconocido": {
+    "Weather": 9411,
+    "Road_Condition": 9564
+  },
+  "es_prueba": true,
+  "descripcion": "Copia de prueba con 5 % de nulos inyectados al azar en 3 numéricas, 2 categóricas y la variable objetivo. No se guarda en Plata; solo demuestra que la estrategia funciona."
+}

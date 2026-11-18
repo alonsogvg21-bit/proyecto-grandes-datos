@@ -1,0 +1,8 @@
+# 2026-11-17 20:52:28 | src/07_escalabilidad.py preparar | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[preparar] v025: 50301 filas
+[preparar] v050: 100307 filas
+[preparar] v100: 200000 filas
+[preparar] v2x: 400000 filas
+[preparar] v5x: 1000000 filas
+[resultado] resultados/escalabilidad/volumenes.json
+[fin] ok

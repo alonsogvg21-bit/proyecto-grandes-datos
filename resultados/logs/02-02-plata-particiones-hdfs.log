@@ -1,0 +1,11 @@
+# 2026-11-17 19:12:31
+$ docker exec hadoop-namenode hdfs dfs -ls /bigdata/proyecto/plata/trafico && docker exec hadoop-namenode hdfs dfs -du -h /bigdata/proyecto/plata/trafico
+Found 4 items
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:11 /bigdata/proyecto/plata/trafico/Area_Type=Rural
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:11 /bigdata/proyecto/plata/trafico/Area_Type=Suburban
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:11 /bigdata/proyecto/plata/trafico/Area_Type=Urban
+-rw-r--r--   1 spark supergroup          0 2026-11-18 01:11 /bigdata/proyecto/plata/trafico/_SUCCESS
+1.4 M  1.4 M  /bigdata/proyecto/plata/trafico/Area_Type=Rural
+2.8 M  2.8 M  /bigdata/proyecto/plata/trafico/Area_Type=Suburban
+2.8 M  2.8 M  /bigdata/proyecto/plata/trafico/Area_Type=Urban
+0      0      /bigdata/proyecto/plata/trafico/_SUCCESS

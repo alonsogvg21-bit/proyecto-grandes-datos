@@ -1,0 +1,19 @@
+# 2026-11-17 19:16:51
+$ docker exec hadoop-namenode hdfs dfs -ls /bigdata/proyecto/oro && docker exec hadoop-namenode hdfs dfs -du -s -h /bigdata/proyecto/oro/*
+Found 8 items
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:15 /bigdata/proyecto/oro/analitica
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:16 /bigdata/proyecto/oro/clasificacion_test
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:16 /bigdata/proyecto/oro/clasificacion_train
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:16 /bigdata/proyecto/oro/preprocesamiento_clasificacion
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:16 /bigdata/proyecto/oro/preprocesamiento_regresion_con_expected
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:16 /bigdata/proyecto/oro/preprocesamiento_regresion_sin_expected
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:15 /bigdata/proyecto/oro/regresion_test
+drwxr-xr-x   - spark supergroup          0 2026-11-18 01:15 /bigdata/proyecto/oro/regresion_train
+7.5 M    7.5 M    /bigdata/proyecto/oro/analitica
+931.8 K  931.8 K  /bigdata/proyecto/oro/clasificacion_test
+3.5 M    3.5 M    /bigdata/proyecto/oro/clasificacion_train
+4.1 K    4.1 K    /bigdata/proyecto/oro/preprocesamiento_clasificacion
+4.4 K    4.4 K    /bigdata/proyecto/oro/preprocesamiento_regresion_con_expected
+4.4 K    4.4 K    /bigdata/proyecto/oro/preprocesamiento_regresion_sin_expected
+78.7 K   78.7 K   /bigdata/proyecto/oro/regresion_test
+212.2 K  212.2 K  /bigdata/proyecto/oro/regresion_train

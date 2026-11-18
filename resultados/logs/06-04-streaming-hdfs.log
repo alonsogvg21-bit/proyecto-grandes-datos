@@ -1,0 +1,12 @@
+# 2026-11-17 20:50:51
+$ docker exec hadoop-namenode hdfs dfs -ls /bigdata/proyecto/streaming/entrada && docker exec hadoop-namenode hdfs dfs -count /bigdata/proyecto/streaming/predicciones
+Found 8 items
+-rw-r--r--   1 spark supergroup     170276 2026-11-18 02:48 /bigdata/proyecto/streaming/entrada/llamadas_lote_00.json
+-rw-r--r--   1 spark supergroup     192607 2026-11-18 02:48 /bigdata/proyecto/streaming/entrada/llamadas_lote_01.json
+-rw-r--r--   1 spark supergroup     189602 2026-11-18 02:48 /bigdata/proyecto/streaming/entrada/llamadas_lote_02.json
+-rw-r--r--   1 spark supergroup     188721 2026-11-18 02:49 /bigdata/proyecto/streaming/entrada/llamadas_lote_03.json
+-rw-r--r--   1 spark supergroup     178706 2026-11-18 02:49 /bigdata/proyecto/streaming/entrada/llamadas_lote_04.json
+-rw-r--r--   1 spark supergroup     203710 2026-11-18 02:49 /bigdata/proyecto/streaming/entrada/llamadas_lote_05.json
+-rw-r--r--   1 spark supergroup     180925 2026-11-18 02:49 /bigdata/proyecto/streaming/entrada/llamadas_lote_06.json
+-rw-r--r--   1 spark supergroup     161027 2026-11-18 02:49 /bigdata/proyecto/streaming/entrada/llamadas_lote_07.json
+           1            9              54523 /bigdata/proyecto/streaming/predicciones

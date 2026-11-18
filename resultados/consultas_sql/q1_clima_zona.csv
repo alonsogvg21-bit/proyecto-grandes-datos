@@ -1,0 +1,13 @@
+zona,clima,accidentes,tiempo_medio_min,tiempo_p90_min,expected_medio_min
+Rural,Fog,107,39.6,47.4,22.0
+Rural,Snow,198,38.08,46.3,22.02
+Rural,Rain,386,34.79,41.6,22.14
+Rural,Clear,779,33.76,40.1,22.03
+Suburban,Fog,263,25.37,31.7,11.8
+Suburban,Snow,536,23.55,30.3,12.01
+Urban,Fog,299,22.24,28.3,7.85
+Urban,Snow,629,20.32,27.4,8.02
+Suburban,Rain,788,20.01,26.0,12.11
+Suburban,Clear,1499,19.27,25.4,11.98
+Urban,Rain,1011,16.97,22.6,8.02
+Urban,Clear,1718,16.45,22.1,7.98

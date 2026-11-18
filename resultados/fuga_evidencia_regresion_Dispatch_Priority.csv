@@ -1,0 +1,4 @@
+Dispatch_Priority,filas,tiempo_medio_min,expected_medio_min
+Medium,1548,19.707,11.703
+High,2550,20.589,12.523
+Standard,4115,23.647,11.815

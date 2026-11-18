@@ -1,0 +1,23 @@
+# 2026-11-17 19:15:12 | src/03_oro.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 03_oro | arranque_spark: 3.27 s
+[tiempo] 03_oro | calentamiento_jvm: 13.81 s
+[tiempo] 03_oro | variables_derivadas: 5.38 s
+[resultado] resultados/fuga_evidencia_clasificacion.csv (2 filas)
+[resultado] resultados/fuga_evidencia_regresion_Accident_Severity.csv (4 filas)
+[resultado] resultados/fuga_evidencia_regresion_Dispatch_Priority.csv (3 filas)
+[resultado] resultados/fuga_evidencia_regresion_Collision_Type.csv (4 filas)
+[resultado] resultados/fuga_correlaciones.json
+[resultado] resultados/fuga_datos.csv (31 filas)
+[tiempo] 03_oro | escritura_oro_analitica: 6.70 s
+[tiempo] 03_oro | division_regresion: 2.87 s
+[tiempo] 03_oro | division_clasificacion: 7.62 s
+[tiempo] 03_oro | pipeline_codificacion: 12.42 s
+[resultado] resultados/oro_variables.csv (35 filas)
+[resultado] resultados/oro_resumen.json
+RESUMEN {'filas_oro_analitica': 199403, 'regresion': {'train': 6637, 'test': 1576, 'semilla': 42}, 'clasificacion': {'train': 159520, 'test': 39883, 'pct_positivos_train': 4.104, 'pct_positivos_test': 4.177, 'semilla': 42, 'estratificada': True}}
+DERIVADAS % en 1: {'hora_pico': 53.95, 'fin_de_semana': 20.96, 'clima_adverso': 42.43, 'via_peligrosa': 40.78, 'visibilidad_baja': 13.89, 'congestion_alta': 28.99, 'exceso_velocidad': 23.77}
+TIME_OF_DAY vs hora: [{'Time_of_Day': 'Morning Peak', 'hora_min': 6, 'hora_max': 9, 'filas': 51733}, {'Time_of_Day': 'Night', 'hora_min': 0, 'hora_max': 23, 'filas': 32504}, {'Time_of_Day': 'Midday', 'hora_min': 10, 'hora_max': 15, 'filas': 59317}, {'Time_of_Day': 'Evening Peak', 'hora_min': 16, 'hora_max': 19, 'filas': 55849}]
+PIPELINES: {'regresion_con_expected': (82, 11, 24), 'regresion_sin_expected': (81, 11, 23), 'clasificacion': (71, 9, 22)}
+CORR con tiempo real: {'Baseline_Expected_Response_Time_min': 0.799, 'Congestion_Index': -0.0269, 'Recorded_Speed_kmh': 0.5008, 'Visibility_m': -0.1338, 'Vehicles_Involved': -0.2354, 'Road_Closure_Duration_min': 0.0474}
+EVIDENCIA clasificacion: [{'Accident_Occurred': 0, 'filas': 191190, 'media_Congestion_Index': 54.887, 'media_Recorded_Speed_kmh': 48.862, 'media_Visibility_m': 6530.989, 'media_Driver_Age': 38.389, 'media_Driver_Experience_yrs': 10.609, 'media_Vehicle_Age_yrs': 6.982, 'media_Speed_Limit_kmh': 56.983, 'media_Baseline_Expected_Response_Time_min': 12.4}, {'Accident_Occurred': 1, 'filas': 8213, 'media_Congestion_Index': 73.135, 'media_Recorded_Speed_kmh': 54.737, 'media_Visibility_m': 5805.193, 'media_Driver_Age': 37.451, 'media_Driver_Experience_yrs': 10.011, 'media_Vehicle_Age_yrs': 6.946, 'media_Speed_Limit_kmh': 68.803, 'media_Baseline_Expected_Response_Time_min': 12.013}]
+[resultado] resultados/metricas_spark/03_oro.csv (107 filas)

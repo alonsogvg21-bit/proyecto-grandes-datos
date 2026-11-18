@@ -1,0 +1,154 @@
+{
+  "filas_bronce": 200000,
+  "filas_plata": 199403,
+  "columnas_plata": 33,
+  "columnas": [
+    [
+      "Record_ID",
+      "string"
+    ],
+    [
+      "Timestamp",
+      "timestamp"
+    ],
+    [
+      "Date",
+      "date"
+    ],
+    [
+      "Hour",
+      "int"
+    ],
+    [
+      "Month",
+      "int"
+    ],
+    [
+      "Day_of_Week",
+      "string"
+    ],
+    [
+      "Time_of_Day",
+      "string"
+    ],
+    [
+      "Is_Holiday",
+      "int"
+    ],
+    [
+      "Road_Type",
+      "string"
+    ],
+    [
+      "Intersection_Type",
+      "string"
+    ],
+    [
+      "Speed_Limit_kmh",
+      "int"
+    ],
+    [
+      "Weather",
+      "string"
+    ],
+    [
+      "Road_Condition",
+      "string"
+    ],
+    [
+      "Visibility_m",
+      "double"
+    ],
+    [
+      "Congestion_Index",
+      "double"
+    ],
+    [
+      "Vehicle_Type",
+      "string"
+    ],
+    [
+      "Driver_Age",
+      "double"
+    ],
+    [
+      "Driver_Experience_yrs",
+      "double"
+    ],
+    [
+      "Vehicle_Age_yrs",
+      "double"
+    ],
+    [
+      "Recorded_Speed_kmh",
+      "double"
+    ],
+    [
+      "Baseline_Expected_Response_Time_min",
+      "double"
+    ],
+    [
+      "Accident_Occurred",
+      "int"
+    ],
+    [
+      "Collision_Type",
+      "string"
+    ],
+    [
+      "Vehicles_Involved",
+      "int"
+    ],
+    [
+      "Accident_Severity",
+      "string"
+    ],
+    [
+      "Dispatch_Priority",
+      "string"
+    ],
+    [
+      "Actual_Response_Time_min",
+      "double"
+    ],
+    [
+      "Road_Closure_Duration_min",
+      "double"
+    ],
+    [
+      "Visibility_m_imputado",
+      "int"
+    ],
+    [
+      "Driver_Experience_yrs_imputado",
+      "int"
+    ],
+    [
+      "Recorded_Speed_kmh_imputado",
+      "int"
+    ],
+    [
+      "rt_atipico_iqr",
+      "int"
+    ],
+    [
+      "Area_Type",
+      "string"
+    ]
+  ],
+  "particiones_area_type": {
+    "Urban": 80066,
+    "Rural": 39575,
+    "Suburban": 79762
+  },
+  "filas_con_accidente": 8213,
+  "iqr_tiempo_respuesta": {
+    "q1": 16.3,
+    "q3": 26.1,
+    "iqr": 9.8,
+    "limite_inferior": 1.5999999999999996,
+    "limite_superior": 40.800000000000004,
+    "atipicos": 213
+  },
+  "ruta": "hdfs://namenode:8020/bigdata/proyecto/plata/trafico"
+}

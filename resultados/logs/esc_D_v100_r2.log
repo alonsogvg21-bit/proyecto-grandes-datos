@@ -1,0 +1,4 @@
+# 2026-11-17 21:12:24 | src/07_escalabilidad.py correr --config D --workers 2 --volumen v100 --rep 2 | driver=768m executor=512m cores.max=4 hdfs_por_ip=1
+CORRIDA {'fecha': '2026-11-18T03:14:00', 'config': 'D', 'workers': 2, 'cores_max': '4', 'ejecutores': 2, 'hosts_ejecutores': 'spark-worker|spark-worker-2', 'executor_memory': '512m', 'volumen': 'v100', 'filas_entrada': 200000, 'filas_entrenamiento': 199403, 'rep': 2, 'limpieza_s': 19.619, 'consulta_s': 3.408, 'entrenamiento_s': 38.038, 'total_s': 61.066, 'poda_sin_particion_s': '', 'poda_particionada_s': ''}
+[resultado] resultados/metricas_spark/esc_D_v100_r2.csv (227 filas)
+[fin] ok

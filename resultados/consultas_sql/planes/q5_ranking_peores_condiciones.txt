@@ -1,0 +1,224 @@
+WITH combinaciones AS (
+            SELECT Area_Type AS zona, Weather AS clima, Road_Condition AS superficie, franja_horaria,
+                   COUNT(*) AS accidentes,
+                   AVG(Actual_Response_Time_min) AS tiempo_medio_min
+            FROM accidentes
+            GROUP BY Area_Type, Weather, Road_Condition, franja_horaria
+            HAVING COUNT(*) >= 30
+        ), ranking AS (
+            SELECT *,
+                   RANK() OVER (PARTITION BY zona ORDER BY tiempo_medio_min DESC) AS lugar,
+                   ROUND(tiempo_medio_min - AVG(tiempo_medio_min) OVER (PARTITION BY zona), 2) AS sobre_promedio_zona_min
+            FROM combinaciones
+        )
+        SELECT zona, lugar, clima, superficie, franja_horaria, accidentes,
+               ROUND(tiempo_medio_min, 2) AS tiempo_medio_min, sobre_promedio_zona_min
+        FROM ranking
+        WHERE lugar <= 5
+        ORDER BY zona, lugar
+
+== Physical Plan ==
+AdaptiveSparkPlan (37)
++- == Final Plan ==
+   * Sort (22)
+   +- AQEShuffleRead (21)
+      +- ShuffleQueryStage (20), Statistics(sizeInBytes=1680.0 B, rowCount=15)
+         +- Exchange (19)
+            +- * Project (18)
+               +- * Filter (17)
+                  +- Window (16)
+                     +- Window (15)
+                        +- * Sort (14)
+                           +- AQEShuffleRead (13)
+                              +- ShuffleQueryStage (12), Statistics(sizeInBytes=5.4 KiB, rowCount=57)
+                                 +- Exchange (11)
+                                    +- * Filter (10)
+                                       +- * HashAggregate (9)
+                                          +- AQEShuffleRead (8)
+                                             +- ShuffleQueryStage (7), Statistics(sizeInBytes=9.8 KiB, rowCount=96)
+                                                +- Exchange (6)
+                                                   +- * HashAggregate (5)
+                                                      +- * Project (4)
+                                                         +- * Filter (3)
+                                                            +- * ColumnarToRow (2)
+                                                               +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (36)
+   +- Exchange (35)
+      +- Project (34)
+         +- Filter (33)
+            +- Window (32)
+               +- Window (31)
+                  +- Sort (30)
+                     +- Exchange (29)
+                        +- Filter (28)
+                           +- HashAggregate (27)
+                              +- Exchange (26)
+                                 +- HashAggregate (25)
+                                    +- Project (24)
+                                       +- Filter (23)
+                                          +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [6]: [Weather#11, Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/bigdata/proyecto/oro/analitica]
+PushedFilters: [IsNotNull(Accident_Occurred), EqualTo(Accident_Occurred,1)]
+ReadSchema: struct<Weather:string,Road_Condition:string,Accident_Occurred:int,Actual_Response_Time_min:double,franja_horaria:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [6]: [Weather#11, Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+
+(3) Filter [codegen id : 1]
+Input [6]: [Weather#11, Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+Condition : (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+
+(4) Project [codegen id : 1]
+Output [5]: [Weather#11, Road_Condition#12, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+Input [6]: [Weather#11, Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+
+(5) HashAggregate [codegen id : 1]
+Input [5]: [Weather#11, Road_Condition#12, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+Keys [4]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39]
+Functions [2]: [partial_count(1), partial_avg(Actual_Response_Time_min#26)]
+Aggregate Attributes [3]: [count#532L, sum#533, count#534L]
+Results [7]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, count#535L, sum#536, count#537L]
+
+(6) Exchange
+Input [7]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, count#535L, sum#536, count#537L]
+Arguments: hashpartitioning(Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, 4), ENSURE_REQUIREMENTS, [plan_id=561]
+
+(7) ShuffleQueryStage
+Output [7]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, count#535L, sum#536, count#537L]
+Arguments: 0
+
+(8) AQEShuffleRead
+Input [7]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, count#535L, sum#536, count#537L]
+Arguments: coalesced
+
+(9) HashAggregate [codegen id : 2]
+Input [7]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, count#535L, sum#536, count#537L]
+Keys [4]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39]
+Functions [2]: [count(1), avg(Actual_Response_Time_min#26)]
+Aggregate Attributes [2]: [count(1)#511L, avg(Actual_Response_Time_min#26)#512]
+Results [6]: [Area_Type#42 AS zona#504, Weather#11 AS clima#505, Road_Condition#12 AS superficie#506, franja_horaria#39, count(1)#511L AS accidentes#507L, avg(Actual_Response_Time_min#26)#512 AS tiempo_medio_min#508]
+
+(10) Filter [codegen id : 2]
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Condition : (accidentes#507L >= 30)
+
+(11) Exchange
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Arguments: hashpartitioning(zona#504, 4), ENSURE_REQUIREMENTS, [plan_id=638]
+
+(12) ShuffleQueryStage
+Output [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Arguments: 1
+
+(13) AQEShuffleRead
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Arguments: coalesced
+
+(14) Sort [codegen id : 3]
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Arguments: [zona#504 ASC NULLS FIRST, tiempo_medio_min#508 DESC NULLS LAST], false, 0
+
+(15) Window
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Arguments: [rank(tiempo_medio_min#508) windowspecdefinition(zona#504, tiempo_medio_min#508 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS lugar#509], [zona#504], [tiempo_medio_min#508 DESC NULLS LAST]
+
+(16) Window
+Input [7]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508, lugar#509]
+Arguments: [avg(tiempo_medio_min#508) windowspecdefinition(zona#504, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#523], [zona#504]
+
+(17) Filter [codegen id : 4]
+Input [8]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508, lugar#509, _we1#523]
+Condition : (lugar#509 <= 5)
+
+(18) Project [codegen id : 4]
+Output [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, round(tiempo_medio_min#508, 2) AS tiempo_medio_min#503, round((tiempo_medio_min#508 - _we1#523), 2) AS sobre_promedio_zona_min#510]
+Input [8]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508, lugar#509, _we1#523]
+
+(19) Exchange
+Input [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#503, sobre_promedio_zona_min#510]
+Arguments: rangepartitioning(zona#504 ASC NULLS FIRST, lugar#509 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=708]
+
+(20) ShuffleQueryStage
+Output [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#503, sobre_promedio_zona_min#510]
+Arguments: 2
+
+(21) AQEShuffleRead
+Input [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#503, sobre_promedio_zona_min#510]
+Arguments: coalesced
+
+(22) Sort [codegen id : 5]
+Input [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#503, sobre_promedio_zona_min#510]
+Arguments: [zona#504 ASC NULLS FIRST, lugar#509 ASC NULLS FIRST], true, 0
+
+(23) Filter
+Input [6]: [Weather#11, Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+Condition : (isnotnull(Accident_Occurred#21) AND (Accident_Occurred#21 = 1))
+
+(24) Project
+Output [5]: [Weather#11, Road_Condition#12, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+Input [6]: [Weather#11, Road_Condition#12, Accident_Occurred#21, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+
+(25) HashAggregate
+Input [5]: [Weather#11, Road_Condition#12, Actual_Response_Time_min#26, franja_horaria#39, Area_Type#42]
+Keys [4]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39]
+Functions [2]: [partial_count(1), partial_avg(Actual_Response_Time_min#26)]
+Aggregate Attributes [3]: [count#532L, sum#533, count#534L]
+Results [7]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, count#535L, sum#536, count#537L]
+
+(26) Exchange
+Input [7]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, count#535L, sum#536, count#537L]
+Arguments: hashpartitioning(Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, 4), ENSURE_REQUIREMENTS, [plan_id=510]
+
+(27) HashAggregate
+Input [7]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39, count#535L, sum#536, count#537L]
+Keys [4]: [Area_Type#42, Weather#11, Road_Condition#12, franja_horaria#39]
+Functions [2]: [count(1), avg(Actual_Response_Time_min#26)]
+Aggregate Attributes [2]: [count(1)#511L, avg(Actual_Response_Time_min#26)#512]
+Results [6]: [Area_Type#42 AS zona#504, Weather#11 AS clima#505, Road_Condition#12 AS superficie#506, franja_horaria#39, count(1)#511L AS accidentes#507L, avg(Actual_Response_Time_min#26)#512 AS tiempo_medio_min#508]
+
+(28) Filter
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Condition : (accidentes#507L >= 30)
+
+(29) Exchange
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Arguments: hashpartitioning(zona#504, 4), ENSURE_REQUIREMENTS, [plan_id=514]
+
+(30) Sort
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Arguments: [zona#504 ASC NULLS FIRST, tiempo_medio_min#508 DESC NULLS LAST], false, 0
+
+(31) Window
+Input [6]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508]
+Arguments: [rank(tiempo_medio_min#508) windowspecdefinition(zona#504, tiempo_medio_min#508 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS lugar#509], [zona#504], [tiempo_medio_min#508 DESC NULLS LAST]
+
+(32) Window
+Input [7]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508, lugar#509]
+Arguments: [avg(tiempo_medio_min#508) windowspecdefinition(zona#504, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#523], [zona#504]
+
+(33) Filter
+Input [8]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508, lugar#509, _we1#523]
+Condition : (lugar#509 <= 5)
+
+(34) Project
+Output [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, round(tiempo_medio_min#508, 2) AS tiempo_medio_min#503, round((tiempo_medio_min#508 - _we1#523), 2) AS sobre_promedio_zona_min#510]
+Input [8]: [zona#504, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#508, lugar#509, _we1#523]
+
+(35) Exchange
+Input [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#503, sobre_promedio_zona_min#510]
+Arguments: rangepartitioning(zona#504 ASC NULLS FIRST, lugar#509 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=521]
+
+(36) Sort
+Input [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#503, sobre_promedio_zona_min#510]
+Arguments: [zona#504 ASC NULLS FIRST, lugar#509 ASC NULLS FIRST], true, 0
+
+(37) AdaptiveSparkPlan
+Output [8]: [zona#504, lugar#509, clima#505, superficie#506, franja_horaria#39, accidentes#507L, tiempo_medio_min#503, sobre_promedio_zona_min#510]
+Arguments: isFinalPlan=true
+

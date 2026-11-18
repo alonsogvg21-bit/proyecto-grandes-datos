@@ -1,0 +1,7 @@
+# 2026-11-17 21:58:54 | src/08_servicio.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 08_servicio | arranque_spark: 3.48 s
+[resultado] resultados/servicio/predicciones_rejilla.csv (21600 filas)
+[tiempo] 08_servicio | rejilla_y_prediccion: 69.92 s
+[resultado] resultados/servicio/resumen.json
+[resultado] resultados/metricas_spark/08_servicio.csv (36 filas)
+[fin] ok

@@ -1,0 +1,12 @@
+# 2026-11-17 18:31:44
+$ cat docker/Dockerfile && docker images proyecto-spark && docker exec spark-master python3 -c 'import numpy;print("numpy",numpy.__version__)' && docker exec spark-worker python3 -c 'import numpy;print("numpy",numpy.__version__)'
+# Imagen del proyecto: la misma de las prácticas 7 y 8 más numpy,
+# que Spark MLlib necesita en Python (pyspark.ml importa numpy).
+FROM apache/spark:3.5.9-python3
+USER root
+RUN pip install --no-cache-dir numpy==1.26.4
+USER spark
+IMAGE                        ID             DISK USAGE   CONTENT SIZE   EXTRA
+proyecto-spark:3.5.9-numpy   ffbd0b4c578f       1.96GB          680MB   U    
+numpy 1.26.4
+numpy 1.26.4

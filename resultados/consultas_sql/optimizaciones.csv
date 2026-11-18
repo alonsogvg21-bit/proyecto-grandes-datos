@@ -1,0 +1,11 @@
+optimizacion,variante,mediana_s,min_s,max_s,repeticiones,archivos_leidos,bytes_leidos_mb,detalle
+O1 poda de particiones,sin_particion,0.366,0.298,0.415,5,2,7.4,PartitionFilters: []
+O1 poda de particiones,particionada_area_type,0.268,0.221,0.333,5,1,1.511,"PartitionFilters: [isnotnull(Area_Type#42), (Area_Type#42 = Rural)]"
+O2 cache (4 consultas sobre accidentes),sin_cache,1.948,1.806,2.417,5,,,
+O2 cache (4 consultas sobre accidentes),con_cache,1.609,1.394,2.074,5,,,Materializar el cache tardó 1.64 s una sola vez
+O3 tipo de join,sort_merge_join,0.683,0.585,0.905,5,,,SortMergeJoin
+O3 tipo de join,broadcast_join,0.455,0.406,0.467,5,,,BroadcastHashJoin
+O4 shuffle.partitions,"200 particiones, AQE=no",1.703,1.33,2.054,5,,,tareas en la etapa final: 200
+O4 shuffle.partitions,"16 particiones, AQE=no",0.368,0.351,0.505,5,,,tareas en la etapa final: 16
+O4 shuffle.partitions,"4 particiones, AQE=no",0.314,0.274,0.352,5,,,tareas en la etapa final: 4
+O4 shuffle.partitions,"200 particiones, AQE=sí",0.445,0.404,0.561,5,,,tareas en la etapa final: 1

@@ -1,0 +1,47 @@
+fecha,script,etapa,segundos,filas,nota
+2026-11-18T01:03:21,01_ingesta,arranque_spark,2.431,,
+2026-11-18T01:03:47,01_ingesta,lectura_csv_inferSchema_mediana3,2.255,200000,
+2026-11-18T01:03:47,01_ingesta,lectura_csv_esquema_explicito_mediana3,0.972,200000,
+2026-11-18T01:03:52,01_ingesta,sim_exportar_json_csv,4.522,,
+2026-11-18T01:03:55,01_ingesta,sim_leer_y_unir_join,3.645,201194,
+2026-11-18T01:04:46,01_ingesta,escritura_bronce_parquet,4.631,,
+2026-11-18T01:04:49,01_ingesta,validacion_bronce,2.911,200000,
+2026-11-18T01:10:44,02_plata,arranque_spark,2.704,,
+2026-11-18T01:10:58,02_plata,lectura_bronce,1.325,200000,
+2026-11-18T01:11:30,02_plata,limpieza_reglas,31.617,199403,
+2026-11-18T01:11:44,02_plata,estrategia_nulos,13.669,199403,
+2026-11-18T01:11:47,02_plata,atipicos_iqr,3.176,213,
+2026-11-18T01:11:54,02_plata,escritura_plata_particionada,6.937,,
+2026-11-18T01:12:02,02_plata,prueba_nulos_inyectados_5pct,6.761,,
+2026-11-18T01:15:23,03_oro,arranque_spark,3.273,,
+2026-11-18T01:15:43,03_oro,variables_derivadas,5.383,199403,
+2026-11-18T01:15:56,03_oro,escritura_oro_analitica,6.695,199403,
+2026-11-18T01:15:59,03_oro,division_regresion,2.874,8213,
+2026-11-18T01:16:07,03_oro,division_clasificacion,7.62,199403,
+2026-11-18T01:16:19,03_oro,pipeline_codificacion,12.418,,
+2026-11-18T01:22:06,04_sql,arranque_spark,3.078,,
+2026-11-18T01:22:24,04_sql,consulta_q1_clima_zona,3.873,12,
+2026-11-18T01:22:28,04_sql,consulta_q2_franja_horaria,1.42,7,
+2026-11-18T01:22:30,04_sql,consulta_q3_superficie_via,1.892,5,
+2026-11-18T01:22:31,04_sql,consulta_q4_congestion,1.282,4,
+2026-11-18T01:22:33,04_sql,consulta_q5_ranking_peores_condiciones,1.571,15,
+2026-11-18T01:22:33,04_sql,consulta_q6_tasa_accidentes_clima_zona,0.745,12,
+2026-11-18T01:22:36,04_sql,consulta_q7_broadcast_catalogo_clima,2.504,4,
+2026-11-18T01:22:40,04_sql,o1_copia_sin_particion,4.189,,
+2026-11-18T01:22:59,04_sql,o2_materializar_cache,1.636,8213,
+2026-11-18T01:59:05,05_modelos,arranque_spark,2.607,,
+2026-11-18T02:00:04,05_modelos,cv_regresion_LR_con_expected,40.788,6637,6 combinaciones x 3 folds
+2026-11-18T02:03:11,05_modelos,cv_regresion_RF_con_expected,181.077,6637,4 combinaciones x 3 folds
+2026-11-18T02:15:44,05_modelos,cv_regresion_GBT_con_expected,696.985,6637,4 combinaciones x 3 folds
+2026-11-18T02:17:23,05_modelos,cv_regresion_LR_sin_expected,43.279,6637,6 combinaciones x 3 folds
+2026-11-18T02:21:44,05_modelos,cv_regresion_RF_sin_expected,253.559,6637,4 combinaciones x 3 folds
+2026-11-18T02:30:05,05_modelos,cv_regresion_GBT_sin_expected,444.22,6637,4 combinaciones x 3 folds
+2026-11-18T02:30:55,05_modelos,parte_regresion_total,1898.526,,
+2026-11-18T02:33:39,05_modelos,cv_clasificacion_LogReg,154.5,159520,2 combinaciones x 3 folds
+2026-11-18T02:38:00,05_modelos,cv_clasificacion_GBT,244.716,159520,2 combinaciones x 3 folds
+2026-11-18T02:38:18,05_modelos,parte_clasificacion_total,442.868,,
+2026-11-18T02:48:20,06_streaming,arranque_spark,2.935,,
+2026-11-18T02:48:41,06_streaming,carga_modelo_y_datos,19.834,,
+2026-11-18T02:49:30,06_streaming,streaming_total,47.52,1576,"8 lotes cada 5 s, trigger 2 seconds"
+2026-11-18T03:59:11,08_servicio,arranque_spark,3.484,,
+2026-11-18T04:00:21,08_servicio,rejilla_y_prediccion,69.921,21600,

@@ -1,0 +1,46 @@
+{
+  "filas_entrada": 199403,
+  "nulos_antes": {
+    "Visibility_m": 5079,
+    "Driver_Experience_yrs": 3986,
+    "Recorded_Speed_kmh": 104,
+    "Day_of_Week": 0,
+    "Time_of_Day": 0,
+    "Area_Type": 0,
+    "Road_Type": 0,
+    "Intersection_Type": 0,
+    "Weather": 0,
+    "Road_Condition": 0,
+    "Vehicle_Type": 0,
+    "Collision_Type": 0,
+    "Accident_Severity": 0,
+    "Dispatch_Priority": 0,
+    "Actual_Response_Time_min": 0
+  },
+  "filas_eliminadas_sin_objetivo": 0,
+  "medianas": {
+    "Visibility_m": 7942.0,
+    "Driver_Experience_yrs": 9.4,
+    "Recorded_Speed_kmh": 43.8
+  },
+  "nulos_despues": {
+    "Visibility_m": 0,
+    "Driver_Experience_yrs": 0,
+    "Recorded_Speed_kmh": 0,
+    "Day_of_Week": 0,
+    "Time_of_Day": 0,
+    "Area_Type": 0,
+    "Road_Type": 0,
+    "Intersection_Type": 0,
+    "Weather": 0,
+    "Road_Condition": 0,
+    "Vehicle_Type": 0,
+    "Collision_Type": 0,
+    "Accident_Severity": 0,
+    "Dispatch_Priority": 0,
+    "Actual_Response_Time_min": 0
+  },
+  "filas_salida": 199403,
+  "es_prueba": false,
+  "nota": "Las medianas se calcularon con todas las filas de Plata (antes de dividir en entrenamiento y prueba). Como es un solo valor por columna, su efecto en la evaluación es mínimo."
+}

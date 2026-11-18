@@ -1,0 +1,22 @@
+# 2026-11-17 19:03:12 | src/01_ingesta.py  | driver=768m executor=768m cores.max=2 hdfs_por_ip=1
+[tiempo] 01_ingesta | arranque_spark: 2.43 s
+[tiempo] 01_ingesta | calentamiento_jvm: 11.38 s
+[resultado] resultados/ingesta_inferschema_vs_explicito.csv (2 filas)
+[resultado] resultados/ingesta_diferencias_tipos.csv (0 filas)
+[resultado] resultados/fuentes_heterogeneas.csv (5 filas)
+[tiempo] 01_ingesta | sim_exportar_json_csv: 4.52 s
+[tiempo] 01_ingesta | sim_leer_y_unir_join: 3.64 s
+[resultado] resultados/simulacion_fuentes.json
+[tiempo] 01_ingesta | escritura_bronce_parquet: 4.63 s
+[tiempo] 01_ingesta | validacion_bronce: 2.91 s
+[resultado] resultados/validacion_ingesta.json
+[resultado] resultados/diccionario_datos.csv (31 filas)
+[resultado] resultados/comparacion_csv_parquet.csv (2 filas)
+lectura_completa_s_mediana CSV 1.016 Parquet 0.986
+agregado_1_columna_s_mediana CSV 0.784 Parquet 0.383
+tamano MB CSV 35.98 Parquet 6.99
+validacion {'filas_obtenidas': 200000, 'columnas_datos_obtenidas': 29, 'tipos_coinciden_con_esquema': True, 'nulos_totales_datos': 9089, 'record_id_unicos': 199403}
+simulacion join filas 201194 diferencias 1194 | sin duplicados 199403 diferencias 0
+inferSchema vs explicito [{'metodo': 'inferSchema', 'segundos_mediana': 2.255, 'repeticiones': [6.832, 2.255, 2.213]}, {'metodo': 'esquema_explicito', 'segundos_mediana': 0.972, 'repeticiones': [1.062, 0.924, 0.972]}]
+[resultado] resultados/metricas_spark/01_ingesta.csv (87 filas)
+[ui] aplicación abierta 60 s en http://localhost:4041

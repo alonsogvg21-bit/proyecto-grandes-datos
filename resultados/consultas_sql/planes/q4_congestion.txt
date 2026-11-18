@@ -1,0 +1,127 @@
+SELECT CASE WHEN Congestion_Index < 25 THEN '1) 0-25'
+                    WHEN Congestion_Index < 50 THEN '2) 25-50'
+                    WHEN Congestion_Index < 75 THEN '3) 50-75'
+                    ELSE '4) 75-100' END AS rango_congestion,
+               COUNT(*) AS registros,
+               SUM(Accident_Occurred) AS accidentes,
+               ROUND(100 * AVG(Accident_Occurred), 2) AS tasa_accidentes_pct,
+               ROUND(AVG(CASE WHEN Accident_Occurred = 1 THEN Actual_Response_Time_min END), 2) AS tiempo_medio_min,
+               ROUND(AVG(Recorded_Speed_kmh), 2) AS velocidad_media_kmh
+        FROM trafico
+        GROUP BY 1
+        ORDER BY 1
+
+== Physical Plan ==
+AdaptiveSparkPlan (19)
++- == Final Plan ==
+   * Sort (12)
+   +- AQEShuffleRead (11)
+      +- ShuffleQueryStage (10), Statistics(sizeInBytes=264.0 B, rowCount=4)
+         +- Exchange (9)
+            +- * HashAggregate (8)
+               +- AQEShuffleRead (7)
+                  +- ShuffleQueryStage (6), Statistics(sizeInBytes=720.0 B, rowCount=8)
+                     +- Exchange (5)
+                        +- * HashAggregate (4)
+                           +- * Project (3)
+                              +- * ColumnarToRow (2)
+                                 +- Scan parquet  (1)
++- == Initial Plan ==
+   Sort (18)
+   +- Exchange (17)
+      +- HashAggregate (16)
+         +- Exchange (15)
+            +- HashAggregate (14)
+               +- Project (13)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [5]: [Congestion_Index#14, Recorded_Speed_kmh#19, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/bigdata/proyecto/oro/analitica]
+ReadSchema: struct<Congestion_Index:double,Recorded_Speed_kmh:double,Accident_Occurred:int,Actual_Response_Time_min:double>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [5]: [Congestion_Index#14, Recorded_Speed_kmh#19, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(3) Project [codegen id : 1]
+Output [4]: [Recorded_Speed_kmh#19, Accident_Occurred#21, Actual_Response_Time_min#26, CASE WHEN (Congestion_Index#14 < 25.0) THEN 1) 0-25 WHEN (Congestion_Index#14 < 50.0) THEN 2) 25-50 WHEN (Congestion_Index#14 < 75.0) THEN 3) 50-75 ELSE 4) 75-100 END AS _groupingexpression#458]
+Input [5]: [Congestion_Index#14, Recorded_Speed_kmh#19, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(4) HashAggregate [codegen id : 1]
+Input [4]: [Recorded_Speed_kmh#19, Accident_Occurred#21, Actual_Response_Time_min#26, _groupingexpression#458]
+Keys [1]: [_groupingexpression#458]
+Functions [5]: [partial_count(1), partial_sum(Accident_Occurred#21), partial_avg(Accident_Occurred#21), partial_avg(CASE WHEN (Accident_Occurred#21 = 1) THEN Actual_Response_Time_min#26 END), partial_avg(Recorded_Speed_kmh#19)]
+Aggregate Attributes [8]: [count#459L, sum#460L, sum#461, count#462L, sum#463, count#464L, sum#465, count#466L]
+Results [9]: [_groupingexpression#458, count#467L, sum#468L, sum#469, count#470L, sum#471, count#472L, sum#473, count#474L]
+
+(5) Exchange
+Input [9]: [_groupingexpression#458, count#467L, sum#468L, sum#469, count#470L, sum#471, count#472L, sum#473, count#474L]
+Arguments: hashpartitioning(_groupingexpression#458, 4), ENSURE_REQUIREMENTS, [plan_id=422]
+
+(6) ShuffleQueryStage
+Output [9]: [_groupingexpression#458, count#467L, sum#468L, sum#469, count#470L, sum#471, count#472L, sum#473, count#474L]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [9]: [_groupingexpression#458, count#467L, sum#468L, sum#469, count#470L, sum#471, count#472L, sum#473, count#474L]
+Arguments: coalesced
+
+(8) HashAggregate [codegen id : 2]
+Input [9]: [_groupingexpression#458, count#467L, sum#468L, sum#469, count#470L, sum#471, count#472L, sum#473, count#474L]
+Keys [1]: [_groupingexpression#458]
+Functions [5]: [count(1), sum(Accident_Occurred#21), avg(Accident_Occurred#21), avg(CASE WHEN (Accident_Occurred#21 = 1) THEN Actual_Response_Time_min#26 END), avg(Recorded_Speed_kmh#19)]
+Aggregate Attributes [5]: [count(1)#447L, sum(Accident_Occurred#21)#448L, avg(Accident_Occurred#21)#449, avg(CASE WHEN (Accident_Occurred#21 = 1) THEN Actual_Response_Time_min#26 END)#450, avg(Recorded_Speed_kmh#19)#451]
+Results [6]: [_groupingexpression#458 AS rango_congestion#441, count(1)#447L AS registros#442L, sum(Accident_Occurred#21)#448L AS accidentes#443L, round((100.0 * avg(Accident_Occurred#21)#449), 2) AS tasa_accidentes_pct#444, round(avg(CASE WHEN (Accident_Occurred#21 = 1) THEN Actual_Response_Time_min#26 END)#450, 2) AS tiempo_medio_min#445, round(avg(Recorded_Speed_kmh#19)#451, 2) AS velocidad_media_kmh#446]
+
+(9) Exchange
+Input [6]: [rango_congestion#441, registros#442L, accidentes#443L, tasa_accidentes_pct#444, tiempo_medio_min#445, velocidad_media_kmh#446]
+Arguments: rangepartitioning(rango_congestion#441 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=452]
+
+(10) ShuffleQueryStage
+Output [6]: [rango_congestion#441, registros#442L, accidentes#443L, tasa_accidentes_pct#444, tiempo_medio_min#445, velocidad_media_kmh#446]
+Arguments: 1
+
+(11) AQEShuffleRead
+Input [6]: [rango_congestion#441, registros#442L, accidentes#443L, tasa_accidentes_pct#444, tiempo_medio_min#445, velocidad_media_kmh#446]
+Arguments: coalesced
+
+(12) Sort [codegen id : 3]
+Input [6]: [rango_congestion#441, registros#442L, accidentes#443L, tasa_accidentes_pct#444, tiempo_medio_min#445, velocidad_media_kmh#446]
+Arguments: [rango_congestion#441 ASC NULLS FIRST], true, 0
+
+(13) Project
+Output [4]: [Recorded_Speed_kmh#19, Accident_Occurred#21, Actual_Response_Time_min#26, CASE WHEN (Congestion_Index#14 < 25.0) THEN 1) 0-25 WHEN (Congestion_Index#14 < 50.0) THEN 2) 25-50 WHEN (Congestion_Index#14 < 75.0) THEN 3) 50-75 ELSE 4) 75-100 END AS _groupingexpression#458]
+Input [5]: [Congestion_Index#14, Recorded_Speed_kmh#19, Accident_Occurred#21, Actual_Response_Time_min#26, Area_Type#42]
+
+(14) HashAggregate
+Input [4]: [Recorded_Speed_kmh#19, Accident_Occurred#21, Actual_Response_Time_min#26, _groupingexpression#458]
+Keys [1]: [_groupingexpression#458]
+Functions [5]: [partial_count(1), partial_sum(Accident_Occurred#21), partial_avg(Accident_Occurred#21), partial_avg(CASE WHEN (Accident_Occurred#21 = 1) THEN Actual_Response_Time_min#26 END), partial_avg(Recorded_Speed_kmh#19)]
+Aggregate Attributes [8]: [count#459L, sum#460L, sum#461, count#462L, sum#463, count#464L, sum#465, count#466L]
+Results [9]: [_groupingexpression#458, count#467L, sum#468L, sum#469, count#470L, sum#471, count#472L, sum#473, count#474L]
+
+(15) Exchange
+Input [9]: [_groupingexpression#458, count#467L, sum#468L, sum#469, count#470L, sum#471, count#472L, sum#473, count#474L]
+Arguments: hashpartitioning(_groupingexpression#458, 4), ENSURE_REQUIREMENTS, [plan_id=397]
+
+(16) HashAggregate
+Input [9]: [_groupingexpression#458, count#467L, sum#468L, sum#469, count#470L, sum#471, count#472L, sum#473, count#474L]
+Keys [1]: [_groupingexpression#458]
+Functions [5]: [count(1), sum(Accident_Occurred#21), avg(Accident_Occurred#21), avg(CASE WHEN (Accident_Occurred#21 = 1) THEN Actual_Response_Time_min#26 END), avg(Recorded_Speed_kmh#19)]
+Aggregate Attributes [5]: [count(1)#447L, sum(Accident_Occurred#21)#448L, avg(Accident_Occurred#21)#449, avg(CASE WHEN (Accident_Occurred#21 = 1) THEN Actual_Response_Time_min#26 END)#450, avg(Recorded_Speed_kmh#19)#451]
+Results [6]: [_groupingexpression#458 AS rango_congestion#441, count(1)#447L AS registros#442L, sum(Accident_Occurred#21)#448L AS accidentes#443L, round((100.0 * avg(Accident_Occurred#21)#449), 2) AS tasa_accidentes_pct#444, round(avg(CASE WHEN (Accident_Occurred#21 = 1) THEN Actual_Response_Time_min#26 END)#450, 2) AS tiempo_medio_min#445, round(avg(Recorded_Speed_kmh#19)#451, 2) AS velocidad_media_kmh#446]
+
+(17) Exchange
+Input [6]: [rango_congestion#441, registros#442L, accidentes#443L, tasa_accidentes_pct#444, tiempo_medio_min#445, velocidad_media_kmh#446]
+Arguments: rangepartitioning(rango_congestion#441 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=400]
+
+(18) Sort
+Input [6]: [rango_congestion#441, registros#442L, accidentes#443L, tasa_accidentes_pct#444, tiempo_medio_min#445, velocidad_media_kmh#446]
+Arguments: [rango_congestion#441 ASC NULLS FIRST], true, 0
+
+(19) AdaptiveSparkPlan
+Output [6]: [rango_congestion#441, registros#442L, accidentes#443L, tasa_accidentes_pct#444, tiempo_medio_min#445, velocidad_media_kmh#446]
+Arguments: isFinalPlan=true
+

@@ -1,0 +1,10 @@
+{
+  "correlacion_con_tiempo_real_filas_con_accidente": {
+    "Baseline_Expected_Response_Time_min": 0.799,
+    "Congestion_Index": -0.0269,
+    "Recorded_Speed_kmh": 0.5008,
+    "Visibility_m": -0.1338,
+    "Vehicles_Involved": -0.2354,
+    "Road_Closure_Duration_min": 0.0474
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "fecha_registro": "2026-11-17T19:54:12",
+  "anfitrion": {
+    "sistema_operativo": "Microsoft Windows 11 Home 10.0.26300",
+    "procesador": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+    "nucleos_fisicos": 8,
+    "nucleos_logicos": 16,
+    "ram_instalada_gb": 8.0,
+    "ram_utilizable_gb": 7.19,
+    "ram_texto_reporte": "8 GB instalados (7.19 GB utilizables)",
+    "python_venv_windows": "3.11.9",
+    "uso_venv_windows": "Solo gráficas, Streamlit, python-docx y Playwright (no ejecuta Spark).",
+    "ruta_proyecto": "C:\\proyectos\\proyecto-grandes-datos"
+  },
+  "docker": {
+    "version": "Docker version 29.8.1, build 4a63305",
+    "vm_memoria_gib": 4.31,
+    "vm_cpus": 16,
+    "backend": "WSL2 con .wslconfig memory=4608MB, swap=2GB (antes: valor por defecto, 3.42 GiB; bitácora R12)"
+  },
+  "procesamiento": {
+    "modo": "Spark Standalone en Docker (spark-master + spark-worker) + HDFS (hadoop-namenode + hadoop-datanode)",
+    "imagen_spark": "proyecto-spark:3.5.9-numpy (FROM apache/spark:3.5.9-python3 + numpy 1.26.4)",
+    "imagen_hadoop": "apache/hadoop:3.3.6",
+    "spark_version": "3.5.9",
+    "scala_java_contenedor": "Using Scala version 2.12.18, OpenJDK 64-Bit Server VM, 11.0.31",
+    "python_contenedor": "Python 3.10.12",
+    "numpy_contenedor": "1.26.4",
+    "so_contenedor": "Ubuntu 22.04.5 LTS",
+    "master_url": null,
+    "workers": [],
+    "hdfs_url": "hdfs://namenode:8020 (las prácticas usan hdfs://host.docker.internal:8020)",
+    "redes_docker": "spark-master y spark-worker en spark-net + hdfs-cluster_default (bitácora R10)",
+    "cliente_hdfs": "dfs.client.use.datanode.hostname=false (IP interna del DataNode)",
+    "lago_datos": "/bigdata/proyecto/{raw,bronce,plata,oro,streaming} (dueño spark)",
+    "hdfs_replicacion": 1,
+    "driver": "spark-submit se lanza desde spark-master (modo cliente): el driver vive en spark-master",
+    "spark_submit": {
+      "driver_memory": "768m",
+      "executor_memory": "768m",
+      "spark.cores.max": 2,
+      "spark.sql.shuffle.partitions": 4,
+      "spark.sql.adaptive.enabled": true
+    },
+    "puertos": {
+      "master_web": 8090,
+      "worker_web": 8081,
+      "app_ui_driver": 4041,
+      "namenode_rpc": 8020,
+      "namenode_web": 9870,
+      "datanode": 9866
+    }
+  },
+  "cambios_vs_segundo_avance": {
+    "procesamiento": "Plan: Spark en modo local dentro de un contenedor Jupyter. Real: clúster Spark 3.5.9 Standalone (Docker) de las prácticas 7 y 8, con el data lake en HDFS.",
+    "java": "Plan: OpenJDK 17. Real: OpenJDK 11.0.31, el que trae la imagen oficial apache/spark:3.5.9.",
+    "ram": "Plan: mínimo 8 GB. Real: 8 GB instalados (7.19 GB utilizables); la VM de Docker tiene 3.42 GiB.",
+    "driver": "Prácticas 7 y 8: driver en spark-worker. Proyecto: driver en spark-master, para no competir por memoria con el ejecutor."
+  }
+}
