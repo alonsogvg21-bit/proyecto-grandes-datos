@@ -105,8 +105,3 @@ Para volver al clúster exactamente como en las prácticas, se levanta sin el se
   de Kafka (etapa 6) y volúmenes 2x/5x con datos replicados (etapa 7).
 - Los retos reales y cómo se resolvieron están en `resultados/bitacora_retos.md`.
 
-## Datos personales
-
-Los reportes (.docx/.pdf), los avances anteriores en PDF y `scripts/datos_portada.json` (nombres de la
-portada) no se suben al repositorio porque contienen datos personales. Para generar el reporte con portada,
-crea `scripts/datos_portada.json` con `{"integrantes": ["Nombre Apellidos NúmeroDeControl", "..."]}`.
